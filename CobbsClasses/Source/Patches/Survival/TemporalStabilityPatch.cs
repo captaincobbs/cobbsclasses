@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
+using System.Runtime.CompilerServices;
 
 using HarmonyLib;
 
@@ -16,6 +17,32 @@ namespace CobbsClasses.Source.Patches
     [HarmonyPatch(typeof(EntityBehaviorTemporalStabilityAffected), nameof(EntityBehaviorTemporalStabilityAffected.OnGameTick))]
     internal static class TemporalStabilityPatch
     {
+        private static readonly ConditionalWeakTable<EntityPlayer, RateSample> Samples = [];
+        private static readonly ConditionalWeakTable<ICoreAPI, DiagnosticSettings> Diagnostics = [];
+
+        private sealed class DiagnosticSettings
+        {
+            public bool Enabled;
+        }
+
+        private sealed class RateSample
+        {
+            public double Seconds;
+            public double NativeChange;
+            public double TraitChange;
+            public double StartStability;
+        }
+
+        internal static void ConfigureDiagnostics(ICoreAPI api, bool enabled)
+        {
+            Diagnostics.GetOrCreateValue(api).Enabled = enabled;
+        }
+
+        internal static double PerSecondChange(double rate, double elapsed)
+        {
+            return double.IsFinite(rate) && double.IsFinite(elapsed) && elapsed > 0d ? rate * elapsed : 0d;
+        }
+
         private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             List<CodeInstruction> body = [.. instructions];
@@ -45,7 +72,35 @@ namespace CobbsClasses.Source.Patches
                 change *= 1f - Math.Clamp(resistance + environment, 0f, 1f);
             }
 
-            return change + (player.Stats.GetBlended(TraitAttributes.Survival.EnvironmentStabilityChange) - 1f) * elapsed;
+            double rate = player.Stats.GetBlended(TraitAttributes.Survival.EnvironmentStabilityChange) - 1f;
+            double additionalChange = PerSecondChange(rate, elapsed);
+
+            // Stability is predicted by client, maintained by server, use server samples
+            if (player.World.Side == EnumAppSide.Server && Diagnostics.TryGetValue(player.World.Api, out DiagnosticSettings? settings) && settings.Enabled)
+            {
+                RateSample sample = Samples.GetOrCreateValue(player);
+                if (sample.Seconds == 0d)
+                {
+                    sample.StartStability = behavior.OwnStability;
+                }
+                if (float.IsFinite(elapsed) && elapsed > 0f)
+                {
+                    sample.Seconds += elapsed;
+                    sample.NativeChange += change;
+                    sample.TraitChange += additionalChange;
+                }
+                if (sample.Seconds >= 10d)
+                {
+                    player.World.Logger.Notification($"CobbsClasses stability {player.PlayerUID}: {sample.Seconds:F2}s, " +
+                        $"native {sample.NativeChange / sample.Seconds:P3}/s, trait {sample.TraitChange / sample.Seconds:P3}/s, " +
+                        $"stability {sample.StartStability:P1} -> {Math.Clamp(behavior.OwnStability + change + additionalChange, 0d, 1d):P1}.");
+                    sample.Seconds = 0d;
+                    sample.NativeChange = 0d;
+                    sample.TraitChange = 0d;
+                }
+            }
+
+            return change + additionalChange;
         }
     }
 }

@@ -33,6 +33,7 @@ namespace CobbsClasses.Source.Conditions
                 if (nearbyLoss != 0f && other.Entity.Stats.GetBlended(TraitAttributes.Survival.StabilityLossFromPlayers) == 1f)
                 {
                     modifiers.Add(TraitAttributes.Survival.EnvironmentStabilityChange, nearbyLoss);
+                    break;
                 }
 
                 if (nearbyLoss == 0f)

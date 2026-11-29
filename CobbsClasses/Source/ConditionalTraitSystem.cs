@@ -40,6 +40,8 @@ namespace CobbsClasses.Source
             JsonObject? configLib = ReadSettingsAsset(api, "cobbsclasses:config/conditional-traits.json");
             JsonObject? imm = ReadSettingsAsset(api, "cobbsclasses:config/imm-conditional-traits.json");
 
+            Patches.TemporalStabilityPatch.ConfigureDiagnostics(api, (configLib?["StabilityDiagnostics"].AsBool(false) ?? false) || (imm?["StabilityDiagnostics"].AsBool(false) ?? false));
+
             int refreshInterval = (int)Math.Clamp(ReadSetting(configLib, imm, "RefreshInterval", DefaultRefreshInterval), 50f, 60_000f);
             float satedThreshold = Math.Clamp(ReadSetting(configLib, imm, "SatedThreshold", DefaultSatedThreshold), 0f, 1f);
             float fullThreshold = Math.Clamp(ReadSetting(configLib, imm, "FullThreshold", DefaultFullThreshold), satedThreshold, 1f);
