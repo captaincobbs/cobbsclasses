@@ -690,7 +690,9 @@
   {
     "code": "architect-adornment",
     "type": "positive",
-    "attributes": {}
+    "attributes": {
+      "roadSpeedBonus": 0.5
+    }
   },
   {
     "code": "architect-decorator",
@@ -768,7 +770,7 @@
     "type": "positive",
     "attributes": {
       "vehicleMovespeed": 0.25,
-      "roadSpeedBonus": 0.1
+      "roadSpeedBonus": 0.25
     }
   },
   {
