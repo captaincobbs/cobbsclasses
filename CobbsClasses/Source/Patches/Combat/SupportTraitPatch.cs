@@ -60,7 +60,6 @@ namespace CobbsClasses.Source.Patches
             harmony.CreateClassProcessor(typeof(Revival)).Patch();
             harmony.CreateClassProcessor(typeof(Incoming)).Patch();
             harmony.CreateClassProcessor(typeof(PlayerHurt)).Patch();
-            harmony.CreateClassProcessor(typeof(AnimalHurt)).Patch();
             harmony.CreateClassProcessor(typeof(Bandage)).Patch();
         }
 
@@ -225,18 +224,6 @@ namespace CobbsClasses.Source.Patches
                         effects.Attacker = attacker;
                         effects.RetaliateUntil = now + retaliation;
                     }
-                }
-            }
-        }
-
-        [HarmonyPatch(typeof(Entity), nameof(Entity.OnHurt))]
-        private static class AnimalHurt
-        {
-            private static void Postfix(Entity __instance, DamageSource? __0, float __1)
-            {
-                if (__1 > 0f && __0 is not null && __0.Type != EnumDamageType.Heal && __instance.World.Side == EnumAppSide.Server && __0.GetCauseEntity() is EntityPlayer player)
-                {
-                    AnimalBehaviorPatch.RecordHit(__instance, player);
                 }
             }
         }

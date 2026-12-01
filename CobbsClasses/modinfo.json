@@ -7,9 +7,10 @@
     "authors": [
         "CaptainCobbs"
     ],
-    "version": "1.0.0",
+    "version": "1.0.1",
     "dependencies": {
-        "game": "1.22.7"
+        "game": "1.22.7",
+        "attributeslib": "0.4.0"
     },
     "side": "Universal",
     "requiredOnClient": true,

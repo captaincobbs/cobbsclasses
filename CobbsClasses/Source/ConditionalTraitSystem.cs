@@ -1,6 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+
+using AttributesLib.Storage;
 
 using CobbsClasses.Source.API;
 using CobbsClasses.Source.Conditions;
@@ -40,7 +42,7 @@ namespace CobbsClasses.Source
             JsonObject? configLib = ReadSettingsAsset(api, "cobbsclasses:config/conditional-traits.json");
             JsonObject? imm = ReadSettingsAsset(api, "cobbsclasses:config/imm-conditional-traits.json");
 
-            Patches.TemporalStabilityPatch.ConfigureDiagnostics(api, (configLib?["StabilityDiagnostics"].AsBool(false) ?? false) || (imm?["StabilityDiagnostics"].AsBool(false) ?? false));
+            AttributesLib.PlayerStats.Effects.TemporalStabilityPatch.ConfigureDiagnostics(api, (configLib?["StabilityDiagnostics"].AsBool(false) ?? false) || (imm?["StabilityDiagnostics"].AsBool(false) ?? false));
 
             int refreshInterval = (int)Math.Clamp(ReadSetting(configLib, imm, "RefreshInterval", DefaultRefreshInterval), 50f, 60_000f);
             float satedThreshold = Math.Clamp(ReadSetting(configLib, imm, "SatedThreshold", DefaultSatedThreshold), 0f, 1f);
@@ -163,11 +165,12 @@ namespace CobbsClasses.Source
                 previous = appliedBonuses.GetOrCreateValue(stats);
             }
 
+            CharacterAttributeStore sharedStats = new(stats);
             foreach (string stat in previous.Keys)
             {
                 if (!modifiers.Values.ContainsKey(stat))
                 {
-                    stats.Remove(stat, ModifierSource);
+                    sharedStats.RemoveModifier(stat, ModifierSource);
                 }
             }
 
@@ -175,7 +178,7 @@ namespace CobbsClasses.Source
             {
                 if (!previous.TryGetValue(stat, out float oldBonus) || oldBonus != bonus)
                 {
-                    stats.Set(stat, ModifierSource, bonus, persistent: false);
+                    sharedStats.SetModifier(stat, ModifierSource, bonus, persistent: false);
                 }
             }
 
@@ -202,11 +205,12 @@ namespace CobbsClasses.Source
             restCondition = null;
             serverAPI = null;
 
-            foreach ((EntityStats? stats, Dictionary<string, float>? previous) in appliedBonuses)
+            foreach ((EntityStats stats, Dictionary<string, float> previous) in appliedBonuses)
             {
+                CharacterAttributeStore sharedStats = new(stats);
                 foreach (string stat in previous.Keys)
                 {
-                    stats.Remove(stat, ModifierSource);
+                    sharedStats.RemoveModifier(stat, ModifierSource);
                 }
             }
 

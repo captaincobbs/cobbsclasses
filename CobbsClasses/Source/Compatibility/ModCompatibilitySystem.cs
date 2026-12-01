@@ -1,9 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading;
 
 using CobbsClasses.Source.API;
-using CobbsClasses.Source.Compatibility.Integrations;
 
 using HarmonyLib;
 
@@ -18,26 +17,6 @@ namespace CobbsClasses.Source.Compatibility
         private static readonly Lock PatchLock = new();
         private static int activeSystems;
         private Harmony? harmony;
-
-        private readonly IModIntegration[] serverIntegrations =
-        [
-            new GoldenCombsIntegration(),
-            new CulinaryArtilleryIntegration()
-        ];
-
-        private readonly IModIntegration[] sharedIntegrations =
-        [
-            new ButcheringIntegration(),
-            new GlassmakingIntegration(),
-            new FibercraftIntegration(),
-            new FootprintsIntegration(),
-            new WoodworkingIntegration(),
-            new StoneQuarryIntegration(),
-            new FishingIntegration(),
-            new TailorsDelightIntegration(),
-            new AlchemyIntegration(),
-            new ForagersGambleIntegration()
-        ];
 
         public override void StartClientSide(ICoreClientAPI api)
         {
@@ -63,11 +42,6 @@ namespace CobbsClasses.Source.Compatibility
 
                 harmony = new Harmony(HarmonyOwner);
                 activeSystems++;
-                foreach (IModIntegration integration in sharedIntegrations)
-                {
-                    Register(api, integration);
-                }
-
                 IEnumerable<KeyValuePair<string, Func<IModIntegration>>>? extensions = CobbsClassesAPI.For(api)?.Integrations();
                 if (extensions is not null)
                 {
@@ -87,13 +61,6 @@ namespace CobbsClasses.Source.Compatibility
                     }
                 }
 
-                if (api.Side == EnumAppSide.Server)
-                {
-                    foreach (IModIntegration integration in serverIntegrations)
-                    {
-                        Register(api, integration);
-                    }
-                }
             }
         }
 

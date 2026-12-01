@@ -1,11 +1,16 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
 	<TargetFramework>net10.0</TargetFramework>
 	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 	<OutputPath>bin\$(Configuration)\Mods\mod</OutputPath>
 	<Nullable>enable</Nullable>
+    <AttributesLibProject Condition="'$(AttributesLibProject)' == ''">$(MSBuildThisFileDirectory)../../AttributeLib/AttributesLib/AttributesLib.csproj</AttributesLibProject>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(AttributesLibProject)" Private="false" />
+  </ItemGroup>
 
   <ItemGroup>
 	<Reference Include="VintagestoryAPI">
