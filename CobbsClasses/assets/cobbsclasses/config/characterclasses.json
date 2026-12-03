@@ -460,7 +460,8 @@
       "rotwalker-embrace-the-storm",
       "rotwalker-mysticism",
       "rotwalker-warding",
-      "rotwalker-recipes"
+      "rotwalker-recipes",
+      "rotwalker-belated"
     ],
     "gear": [
       { "type": "item", "code": "game:clothes-head-rotwalker" },

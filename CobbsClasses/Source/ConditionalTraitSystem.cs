@@ -10,6 +10,7 @@ using CobbsClasses.Source.Conditions;
 using Vintagestory.API.Common;
 using Vintagestory.API.Datastructures;
 using Vintagestory.API.Server;
+using Vintagestory.GameContent;
 
 namespace CobbsClasses.Source
 {
@@ -61,6 +62,8 @@ namespace CobbsClasses.Source
                 new ArmorCondition(),
                 new SatietyCondition(satedThreshold, fullThreshold),
                 new EnvironmentCondition(),
+                new TemporalStabilityCondition(api.ModLoader.GetModSystem<SystemTemporalStability>(),
+                    api.World.Config.GetBool("temporalStability", true)),
                 new MovementCondition(),
                 new HealthCondition(),
                 restCondition

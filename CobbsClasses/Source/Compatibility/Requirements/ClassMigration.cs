@@ -42,14 +42,17 @@ namespace CobbsClasses.Source.Compatibility.Requirements
 
         internal static void BeforePlayerJoin(CharacterSystem __instance, IServerPlayer __0, ICoreAPI ___api, List<CharacterClass> ___characterClasses)
         {
-            if (__0?.Entity is not { } player)
+            if (___api.Side != EnumAppSide.Server || __0?.Entity is not { Stats: not null } player || ___characterClasses is null)
             {
                 return;
             }
 
             string? before = player.WatchedAttributes.GetString("characterClass");
             BeforeApplyTraits(player, ___api, ___characterClasses);
-            if (before != player.WatchedAttributes.GetString("characterClass"))
+            string? current = player.WatchedAttributes.GetString("characterClass");
+            // Vanilla keeps saved trait stats for returning players, so rebuild ours using the current class definitions.
+            if (current is not null && (before != current || current.StartsWith("cobbs-", StringComparison.Ordinal)) &&
+                ___characterClasses.Exists(characterClass => characterClass.Code == current))
             {
                 AccessTools.Method(typeof(CharacterSystem), "applyTraitAttributes")?.Invoke(__instance, [player]);
             }

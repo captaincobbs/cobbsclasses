@@ -37,7 +37,10 @@
     "type": "positive",
     "attributes": {
       "cuttingSpoilageRate": -0.5,
-      "cuttingYieldMul": 1
+      "cuttingYieldMul": 1,
+      "cuttingGrowthRate": 0.4,
+      "canMushroomCutting": 1,
+      "canHerbCutting": 1
     }
   },
   {
@@ -45,18 +48,23 @@
     "type": "positive",
     "attributes": {
       "beeResistance": 1,
-      "honeycombYieldMul": 0.5
+      "honeycombYieldMul": 0.5,
+      "wildAnimalPassive": 1
     }
   },
   {
     "code": "herbalist-natural-remedies",
     "type": "positive",
-    "attributes": {}
+    "attributes": {
+      "herbBonusRate": 1
+    }
   },
   {
     "code": "homesteader-recipes",
     "type": "positive",
-    "attributes": {}
+    "attributes": {
+      "fertilizerNutrientBonus": 0.2
+    }
   },
   {
     "code": "homesteader-greenthumb",
@@ -265,30 +273,38 @@
     "code": "potter-earthworks",
     "type": "positive",
     "attributes": {
-      "clayYieldMul": 0.25,
       "shovelSpeedMul": 0.5,
-      "panningSpeedMul": 0.5,
-      "panningLuck": 2
+      "panningSpeedMul": 1,
+      "panningLuck": 2,
+      "swimSpeed": 0.25
     }
   },
   {
     "code": "potter-molder",
     "type": "positive",
     "attributes": {
+      "clayYieldMul": 0.25,
       "clayformingPoints": 5,
+      "clayBrushSize": 2,
+      "clayFormingSpeedMul": 0.25,
       "clayRecovery": 1
     }
   },
   {
     "code": "potter-brickmaker",
     "type": "positive",
-    "attributes": {}
+    "attributes": {
+      "fireclayBrickBloomeryBreakReduction": -0.3
+    }
   },
   {
     "code": "potter-ceramicist",
     "type": "positive",
     "attributes": {
-      "potterySpeedMul": 0.3
+      "potterySpeedMul": 0.3,
+      "storageVesselExtraSlots": 3,
+      "potteryFoodPreservation": 0.15,
+      "potteryHeatRate": 0.4
     }
   },
   {
@@ -300,8 +316,8 @@
     "code": "sailor-sealegs",
     "type": "positive",
     "attributes": {
-      "boatSpeed": 0.4,
-      "swimSpeed": 0.25,
+      "boatSpeed": 0.5,
+      "swimSpeed": 0.35,
       "breathCapacity": 0.5
     }
   },
@@ -617,7 +633,8 @@
       "bloomeryAmountMul": 1,
       "bloomerySpeedMul": 0.25,
       "bloomeryRecoveryAmount": 1.0,
-      "bloomeryFuelEfficiency": 0.25
+      "bloomeryFuelEfficiency": 0.25,
+      "hammerCrushSpeedMul": 1
     }
   },
   {
@@ -844,6 +861,14 @@
     }
   },
   {
+    "code": "knight-heavy-handed",
+    "type": "negative",
+    "attributes":  {
+      "animalSeekingRange": 3,
+      "sneakSpeed": 0.3
+    }
+  },
+  {
     "code": "ranger-fletching",
     "type": "positive",
     "attributes": {}
@@ -894,22 +919,43 @@
   {
     "code": "rotwalker-embrace-the-storm",
     "type": "positive",
-    "attributes": {}
+    "attributes": {
+      "stabilityMovementSpeedRate": 0.2,
+      "stabilityHealthRegenRate": 0.1,
+      "stabilityToolSpeed": 0.1,
+      "rustedDamage": 0.4,
+      "rustedSalvageYieldMul": 1.5,
+      "stabilityWarpingResist": 0.8
+    }
   },
   {
     "code": "rotwalker-mysticism",
     "type": "positive",
-    "attributes": {}
+    "attributes": {
+      "stabilityResistDuringStorm": 1,
+      "healthDuringStorm": 0.2,
+      "rustedPassive": 1
+    }
   },
   {
     "code": "rotwalker-warding",
     "type": "positive",
-    "attributes": {}
+    "attributes": {
+      "stabilityDamageResistance": 1
+    }
   },
   {
     "code": "rotwalker-recipes",
     "type": "positive",
     "attributes": {}
+  },
+  {
+    "code": "rotwalker-belated",
+    "type": "negative",
+    "attributes": {
+      "stabilityFromGears": -0.5,
+      "stabilityPassiveRecovery": -0.3
+    }
   },
   {
     "code": "wip",

@@ -43,6 +43,7 @@ namespace CobbsClasses.Source
             public const string PoisonResistance = PlayerStatCodes.POISON_RESISTANCE;
             public const string RangedWeaponsAcc = PlayerStatCodes.RANGED_WEAPONS_ACC;
             public const string RustedDamage = PlayerStatCodes.RUSTED_DAMAGE;
+            public const string RustedPassive = PlayerStatCodes.RUSTED_PASSIVE;
             public const string RustedResistance = PlayerStatCodes.RUSTED_RESISTANCE;
             public const string SlashingResistance = PlayerStatCodes.SLASHING_RESISTANCE;
             public const string SuffocationResistance = PlayerStatCodes.SUFFOCATION_RESISTANCE;
@@ -73,6 +74,8 @@ namespace CobbsClasses.Source
             public const string CanHoldHotItems = PlayerStatCodes.CAN_HOLD_HOT_ITEMS;
             public const string ChiselExtraVoxels = PlayerStatCodes.CHISEL_EXTRA_VOXELS;
             public const string ClayformingPoints = PlayerStatCodes.CLAYFORMING_POINTS;
+            public const string ClayBrushSize = PlayerStatCodes.CLAY_BRUSH_SIZE;
+            public const string ClayFormingSpeedMul = PlayerStatCodes.CLAY_FORMING_SPEED_MUL;
             public const string ClayRecovery = PlayerStatCodes.CLAY_RECOVERY;
             public const string LabelsFree = PlayerStatCodes.LABELS_FREE;
             public const string SewingDurabilityLoss = PlayerStatCodes.SEWING_DURABILITY_LOSS;
@@ -176,6 +179,9 @@ namespace CobbsClasses.Source
 
         public static class Inventory
         {
+            public const string StorageVesselExtraSlots = PlayerStatCodes.STORAGE_VESSEL_EXTRA_SLOTS;
+            public const string PotteryFoodPreservation = PlayerStatCodes.POTTERY_FOOD_PRESERVATION;
+            public const string PotteryHeatRate = PlayerStatCodes.POTTERY_HEAT_RATE;
             public const string AnimalInventoryMultiplier = PlayerStatCodes.ANIMAL_INVENTORY_MULTIPLIER;
             public const string BackpackInventoryMultiplier = PlayerStatCodes.BACKPACK_INVENTORY_MULTIPLIER;
             public const string VehicleInventoryMultiplier = PlayerStatCodes.VEHICLE_INVENTORY_MULTIPLIER;
@@ -216,6 +222,7 @@ namespace CobbsClasses.Source
             public const string HealingItemEffectiveness = PlayerStatCodes.HEALING_ITEM_EFFECTIVENESS;
             public const string HealingItemSpeedMul = PlayerStatCodes.HEALING_ITEM_SPEED_MUL;
             public const string HealthRegenFlat = PlayerStatCodes.HEALTH_REGEN_FLAT;
+            public const string HealthDuringStorm = "healthDuringStorm";
             public const string HealthRegenRate = PlayerStatCodes.HEALTH_REGEN_RATE;
             public const string HealthRegenRateWhenSated = "healthRegenRateWhenSated";
             public const string HungerDamageResistance = PlayerStatCodes.HUNGER_DAMAGE_RESISTANCE;
@@ -228,7 +235,15 @@ namespace CobbsClasses.Source
             public const string SatedBonusFullMultiplier = "satedBonusFullMultiplier";
             public const string SprintHungerRate = PlayerStatCodes.SPRINT_HUNGER_RATE;
             public const string StabilityLossFromPlayers = "stabilityLossFromPlayers";
+            public const string StabilityFromGears = PlayerStatCodes.STABILITY_FROM_GEARS;
+            public const string StabilityHealthRegenRate = "stabilityHealthRegenRate";
             public const string StabilityLossResistance = PlayerStatCodes.STABILITY_LOSS_RESISTANCE;
+            public const string StabilityMovementSpeedRate = "stabilityMovementSpeedRate";
+            public const string StabilityPassiveRecovery = PlayerStatCodes.STABILITY_PASSIVE_RECOVERY;
+            public const string StabilityResistDuringStorm = PlayerStatCodes.STABILITY_RESIST_DURING_STORM;
+            public const string StabilityDamageResistance = PlayerStatCodes.STABILITY_DAMAGE_RESISTANCE;
+            public const string StabilityWarpingResistance = PlayerStatCodes.STABILITY_WARPING_RESISTANCE;
+            public const string StabilityToolSpeed = "stabilityToolSpeed";
             public const string SurfaceStabilityLoss = "surfaceStabilityLoss";
             public const string TargetedRegenDuration = "targetedRegenDuration";
             public const string TargetedRegenPerSecond = "targetedRegenPerSecond";
