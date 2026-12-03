@@ -28,7 +28,9 @@ namespace CobbsClasses.Source
             public const string FrostResistance = PlayerStatCodes.FrostResistance;
             public const string GlobalDamage = PlayerStatCodes.GlobalDamage;
             public const string GlobalDamageWhenSated = "globalDamageWhenSated";
-            public const string GravityResistance = PlayerStatCodes.FallDamageResistance;
+            public const string GravityResistance = PlayerStatCodes.GravityResistance;
+            public const string FallDamageResistance = PlayerStatCodes.LandingDamageResistance;
+            public const string FallingBlockResistance = PlayerStatCodes.FallingBlockResistance;
             public const string HeatResistance = PlayerStatCodes.HeatResistance;
             public const string InjuryResistance = PlayerStatCodes.InjuryResistance;
             public const string KnockbackReceived = PlayerStatCodes.KnockbackReceived;
