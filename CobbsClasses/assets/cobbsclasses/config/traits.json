@@ -45,7 +45,7 @@
     "type": "positive",
     "attributes": {
       "beeResistance": 1,
-      "honeycombYield": 0.5
+      "honeycombYieldMul": 0.5
     }
   },
   {
@@ -110,7 +110,7 @@
     "attributes": {
       "animalLootDropRate": 0.25,
       "animalHarvestingTime": -0.45,
-      "animalHideYield": 0.25
+      "animalHideYieldMul": 0.25
     }
   },
   {
@@ -311,7 +311,7 @@
     "attributes": {
       "wormYieldMul": 0.5,
       "fishingDurabilityLoss": -0.5,
-      "fishMeatYield": 0.5
+      "fishMeatYieldMul": 0.5
     },
     "modifiers": [
       {
@@ -557,7 +557,7 @@
     "code": "smith-harvesting",
     "type": "positive",
     "attributes": {
-      "mechanicalHarvestRate": 3,
+      "mechanicalSalvageYieldMul": 3,
       "canSalvageMetal": 1,
       "weaponDamage": 0.2
     }
@@ -635,7 +635,7 @@
           ]
         },
         "attributes": {
-          "boardProductionMultiplier": 0.25,
+          "boardYieldMul": 0.25,
           "debarkingSpeedMul": 0.5,
           "woodChopSpeedMul": 0.5
         }
@@ -802,7 +802,7 @@
     "attributes": {
       "mechanicalsDamage": 0.4,
       "canSalvageMetal": 1,
-      "mechanicalHarvestRate": 0.5
+      "mechanicalSalvageYieldMul": 0.5
     }
   },
   {
