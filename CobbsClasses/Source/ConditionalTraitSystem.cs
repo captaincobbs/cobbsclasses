@@ -148,6 +148,10 @@ namespace CobbsClasses.Source
             else
             {
                 restCondition?.Forget(context.Entity);
+                if (ConditionContext.IsActive(context.Player, EnumGameMode.Creative))
+                {
+                    EnvironmentCondition.EvaluateCreativeDarkvision(context, modifiers);
+                }
             }
 
             ApplyModifiers(context.Stats);

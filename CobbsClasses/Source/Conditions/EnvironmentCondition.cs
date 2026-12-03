@@ -1,6 +1,7 @@
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.MathTools;
+using Vintagestory.ServerMods;
 
 namespace CobbsClasses.Source.Conditions
 {
@@ -28,7 +29,7 @@ namespace CobbsClasses.Source.Conditions
             bool outside = position.Y + 1 >= blocks.GetRainMapHeightAt(blockPosition);
             (outside ? Outside : Indoors).Apply(stats, modifiers);
 
-            if (position.Y + 2 < blocks.GetTerrainMapheightAt(blockPosition))
+            if (IsUnderground(position.Y))
             {
                 modifiers.Add(TraitAttributes.Survival.EnvironmentStabilityResistance, underground);
                 modifiers.Add(TraitAttributes.Survival.DarkvisionStrength, darkvision);
@@ -39,5 +40,16 @@ namespace CobbsClasses.Source.Conditions
                 modifiers.Add(TraitAttributes.Survival.EnvironmentStabilityChange, surface);
             }
         }
+
+        internal static void EvaluateCreativeDarkvision(in ConditionContext context, ConditionalModifiers modifiers)
+        {
+            float darkvision = context.Stats.GetBlended(TraitAttributes.Survival.DarkvisionStrengthUnderground) - 1f;
+            if (darkvision != 0f && IsUnderground(context.Entity.Pos.Y))
+            {
+                modifiers.Add(TraitAttributes.Survival.DarkvisionStrength, darkvision);
+            }
+        }
+
+        private static bool IsUnderground(double height) => height < TerraGenConfig.seaLevel;
     }
 }

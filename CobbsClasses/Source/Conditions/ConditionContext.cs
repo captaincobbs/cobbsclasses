@@ -7,7 +7,8 @@ namespace CobbsClasses.Source.Conditions
     {
         public EntityStats Stats => Entity.Stats;
 
-        public static bool IsActive(IServerPlayer player) => player.ConnectionState == EnumClientState.Playing && player.Entity is { Alive: true } && player.WorldData.CurrentGameMode == EnumGameMode.Survival;
-    }
+        public static bool IsActive(IServerPlayer player) => IsActive(player, EnumGameMode.Survival);
 
+        internal static bool IsActive(IServerPlayer player, EnumGameMode gameMode) => player.ConnectionState == EnumClientState.Playing && player.Entity is { Alive: true } && player.WorldData.CurrentGameMode == gameMode;
+    }
 }
