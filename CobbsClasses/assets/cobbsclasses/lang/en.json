@@ -310,7 +310,9 @@
 
   "game:charattribute-animalResistance-0.25": "-25% Animal damage taken",
   "game:charattribute-beeResistance-1": "-100% Damage from Bees",
-  "game:charattribute-crushingResistance--0.5": "-50% Crushing resistance",
+  "game:charattribute-crushingResistance-0.5": "+50% Crushing resistance",
+  "game:charattribute-fallDamageResistance-0.35": "-35% Fall damage taken",
+  "game:charattribute-fallingBlockResistance-0.5": "-50% Falling block damage taken",
   "game:charattribute-damageReductionPostRevive-0.5": "+50% Damage reduction after reviving",
   "game:charattribute-damageReductionTemporalStorm-0.3": "+30% Damage reduction during temporal storms",
   "game:charattribute-fireResistance-0.5": "+50% Fire resistance",

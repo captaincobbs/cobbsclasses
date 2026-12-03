@@ -240,8 +240,8 @@
     "type": "positive",
     "attributes": {
       "undergroundStabilityResistance": 1,
-      "crushingResistance": -0.5,
-      "gravityResistance": 0.35
+      "fallingBlockResistance": 0.6,
+      "fallDamageResistance": 0.4
     }
   },
   {
@@ -255,7 +255,7 @@
     "code": "miner-agoraphobia",
     "type": "negative",
     "attributes": {
-      "surfaceStabilityLoss": -0.008
+      "surfaceStabilityLoss": -0.005
     },
     "attributeDescriptions": {
       "surfaceStabilityLoss": "cobbsclasses:trait-effect-surface-stability"
