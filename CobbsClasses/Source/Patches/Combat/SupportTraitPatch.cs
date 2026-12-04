@@ -4,10 +4,10 @@ using System.Reflection;
 using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 
-using HarmonyLib;
-
-using CobbsClasses.Source.Configuration;
 using CobbsClasses.Source.API;
+using CobbsClasses.Source.Configuration;
+
+using HarmonyLib;
 
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;

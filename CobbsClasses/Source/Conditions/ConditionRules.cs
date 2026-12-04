@@ -26,8 +26,7 @@ namespace CobbsClasses.Source.Conditions
             this.rules = rules;
         }
 
-        public static ConditionRules WithSuffix(string suffix)
-            => WithSuffix(suffix, StandardStats);
+        public static ConditionRules WithSuffix(string suffix) => WithSuffix(suffix, StandardStats);
 
         public static ConditionRules WithSuffix(string suffix, (string Input, string Output)[] stats)
         {
@@ -42,9 +41,9 @@ namespace CobbsClasses.Source.Conditions
 
         public bool HasAny(EntityStats stats)
         {
-            foreach ((string Input, string Output) rule in rules)
+            foreach ((string input, _) in rules)
             {
-                if (stats.GetBlended(rule.Input) != 1f)
+                if (stats.GetBlended(input) != 1f)
                 {
                     return true;
                 }
@@ -55,9 +54,9 @@ namespace CobbsClasses.Source.Conditions
 
         public void Apply(EntityStats stats, ConditionalModifiers modifiers, float multiplier = 1f)
         {
-            foreach ((string Input, string Output) rule in rules)
+            foreach ((string input, string output) in rules)
             {
-                modifiers.Add(rule.Output, (stats.GetBlended(rule.Input) - 1f) * multiplier);
+                modifiers.Add(output, (stats.GetBlended(input) - 1f) * multiplier);
             }
         }
     }

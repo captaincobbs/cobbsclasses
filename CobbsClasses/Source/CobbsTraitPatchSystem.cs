@@ -20,6 +20,8 @@ namespace CobbsClasses.Source
         [
             new RegisteredPatch(nameof(MerchantSpecialStockPatch), MerchantSpecialStockPatch.Register),
             new RegisteredPatch(nameof(SupportTraitSystem), SupportTraitSystem.Register),
+            new AttributedPatch(typeof(PotterBrickRecipes.MenuPatch)),
+            new AttributedPatch(typeof(PotterBrickRecipes.SelectionPatch)),
         ];
 
 
