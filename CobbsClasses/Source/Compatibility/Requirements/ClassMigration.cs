@@ -1,11 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using HarmonyLib;
-using Vintagestory.API.Server;
 using System.Runtime.CompilerServices;
+
+using HarmonyLib;
+
 using Newtonsoft.Json.Linq;
+
 using Vintagestory.API.Common;
+using Vintagestory.API.Server;
 using Vintagestory.GameContent;
 
 namespace CobbsClasses.Source.Compatibility.Requirements

@@ -62,8 +62,7 @@ namespace CobbsClasses.Source
                 new ArmorCondition(),
                 new SatietyCondition(satedThreshold, fullThreshold),
                 new EnvironmentCondition(),
-                new TemporalStabilityCondition(api.ModLoader.GetModSystem<SystemTemporalStability>(),
-                    api.World.Config.GetBool("temporalStability", true)),
+                new TemporalStabilityCondition(api.ModLoader.GetModSystem<SystemTemporalStability>(), api.World.Config.GetBool("temporalStability", true)),
                 new MovementCondition(),
                 new HealthCondition(),
                 restCondition
