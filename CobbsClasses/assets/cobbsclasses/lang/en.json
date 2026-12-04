@@ -171,6 +171,7 @@
   "game:trait-rotwalker-mysticism": "• Mysticism",
   "game:trait-rotwalker-warding": "• Warding",
   "game:trait-rotwalker-recipes": "• Rotwalker Recipes",
+  "game:trait-rotwalker-belated": "• Belated",
 
   "class-settings-reload-description": "Applies when the world is reloaded.",
   "setting-framework-only-mode": "Framework-only mode",
@@ -391,7 +392,6 @@
   "game:charattribute-mushroomYieldMul-0.5": "+50% Mushroom yield",
   "game:charattribute-oreDropRate-0.25": "+25% Ore yield",
   "game:charattribute-panningLuck-2": "+2 Panning loot rolls",
-  "game:charattribute-ruinedCarcassPenalty--0.5": "-50% Ruined Carcass penalty",
   "game:charattribute-rustyGearDropRate-0.5": "+50% Rusty Gear loot",
   "game:charattribute-rustyGearDropRate-1": "+100% Rusty Gear loot",
   "game:charattribute-saplingYieldMul-2": "+200% Sapling yield",
@@ -432,6 +432,7 @@
   "game:charattribute-roadSpeedBonus-0.1": "+10% Road movement speed bonus",
   "game:charattribute-sneakSpeed--1": "-100% Sneak speed penalty",
   "game:charattribute-swimSpeed-0.35": "+35% Swim speed",
+  "game:charattribute-swimSpeed-0.20": "+20% Swim speed",
   "game:charattribute-unrestedSpeedPenalty-1": "Movement speed gradually decreases without adequate rest",
   "game:charattribute-vehicleMovespeed-0.25": "+25% Vehicle speed",
   "game:charattribute-walkspeed-0.1": "+10% Move speed",
@@ -514,6 +515,22 @@
   "game:charattribute-panningSpeedMul-1": "+100% Panning speed",
   "game:charattribute-clayBrushSize-2": "Can use 4x4 and 5x5 clayforming tools",
   "game:charattribute-clayFormingSpeedMul-0.25": "+25% Clayforming speed",
-  "game:charattribute-storageVesselExtraSlots-4": "+4 Inventory Slots on Storage Vessels you craft",
-  "game:charattribute-potteryHeatRate-0.4": "+40% Heat Rate on Crucibles and Cooking Pots you craft"
+  "game:charattribute-storageVesselExtraSlots-4": "+4 Inventory Slots on Storage Vessels you make",
+  "game:charattribute-potteryHeatRate-0.4": "+40% Heat Rate on Crucibles and Cooking Pots you make",
+  "game:charattribute-wildAnimalPassive-1": "Wild animals are not hostile",
+  "game:charattribute-potteryFoodPreservation--0.15": "-15% food spoilage rate for food in Storage Vessels or Crocks you craft",
+  "game:charattribute-hammerCrushSpeedMul-1": "+100% Hammer ore crush speed",
+  "game:charattribute-roadSpeedBonus-0.25": "+25% Speed bonus from roads",
+  "game:charattribute-roadSpeedBonus-0.5": "+50% Speed bonus from roads",
+
+  "game:charattribute-stabilityMovementSpeedRate-0.2": "Up to +20% move speed at full stability",
+  "game:charattribute-stabilityHealthRegenRate-0.1": "Up to +10% health regen speed at full stability",
+  "game:charattribute-stabilityToolSpeed-0.1": "Up to +10% tool speed at full stability",
+  "game:charattribute-rustedSalvageYieldMul-1.5": "+150% Rusted loot",
+  "game:charattribute-stabilityWarpingResist-0.8": "-80% warping effect from low stability",
+  "game:charattribute-stabilityResistDuringStorm-1": "No stability loss from Temporal Storms",
+  "game:charattribute-healthDuringStorm-0.2": "+20% health regen during Temporal Storms",
+  "game:charattribute-rustedPassive-1": "Rusted creatures are not hostile",
+  "game:charattribute-stabilityDamageResistance-1": "No damage taken from low stability",
+  "game:charattribute-stabilityFromGears--0.5": "-50% stability from Temporal Gears"
 }
