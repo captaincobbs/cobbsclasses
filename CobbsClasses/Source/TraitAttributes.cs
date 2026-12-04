@@ -313,7 +313,6 @@ namespace CobbsClasses.Source
             public const string GlobalSpeedMulWhenFull = "globalSpeedMulWhenFull";
             public const string GlobalSpeedMulWhenSated = "globalSpeedMulWhenSated";
             public const string MiningSpeedMul = PlayerStatCodes.MINING_SPEED;
-            public const string ToolSpeed = PlayerStatCodes.TOOL_SPEED;
             public const string ToolSpeedMul = PlayerStatCodes.TOOL_SPEED_MUL;
         }
 
