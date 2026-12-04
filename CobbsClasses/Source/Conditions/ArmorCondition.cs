@@ -20,7 +20,7 @@ namespace CobbsClasses.Source.Conditions
             (TraitAttributes.Equipment.ArmorHungerAffectedness, TraitAttributes.Equipment.ArmorHungerAffectedness),
             (TraitAttributes.Equipment.ArmorHealingAffectedness, TraitAttributes.Equipment.ArmorHealingAffectedness),
             (TraitAttributes.Equipment.ArmorRangedAffectedness, TraitAttributes.Equipment.ArmorRangedAffectedness),
-            (TraitAttributes.Tools.ToolSpeed, TraitAttributes.Tools.ToolSpeedMul),
+            ("toolSpeed", TraitAttributes.Tools.ToolSpeedMul),
             (TraitAttributes.Combat.GlobalDamage, TraitAttributes.Combat.GlobalDamage),
             (TraitAttributes.Survival.Hungerrate, TraitAttributes.Survival.Hungerrate),
             (TraitAttributes.Movement.SwimSpeed, TraitAttributes.Movement.SwimSpeed)

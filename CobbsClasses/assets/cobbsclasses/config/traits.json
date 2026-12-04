@@ -63,7 +63,7 @@
     "code": "homesteader-recipes",
     "type": "positive",
     "attributes": {
-      "fertilizerNutrientBonus": 0.2
+      "fertilizerEfficiency": 0.2
     }
   },
   {
@@ -302,8 +302,8 @@
     "type": "positive",
     "attributes": {
       "potterySpeedMul": 0.3,
-      "storageVesselExtraSlots": 3,
-      "potteryFoodPreservation": 0.15,
+      "storageVesselExtraSlots": 4,
+      "potteryFoodPreservation": -0.15,
       "potteryHeatRate": 0.4
     }
   },

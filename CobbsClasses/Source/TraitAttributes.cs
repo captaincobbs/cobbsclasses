@@ -52,6 +52,7 @@ namespace CobbsClasses.Source
         public static class Crafting
         {
             public const string CuttingSpoilageRate = PlayerStatCodes.CUTTING_SPOILAGE_RATE;
+            public const string FireclayBrickBloomeryBreakReduction = PlayerStatCodes.FIRECLAY_BRICK_BLOOMERY_BREAK_REDUCTION;
             public const string DismantleFurniture = PlayerStatCodes.DISMANTLE_FURNITURE;
             public const string SeasoningSlot = PlayerStatCodes.SEASONING_SLOT;
             public const string ButcherBonus = PlayerStatCodes.BUTCHER_BONUS;
@@ -150,6 +151,7 @@ namespace CobbsClasses.Source
             public const string BerryYieldMul = PlayerStatCodes.BERRY_YIELD_MUL;
             public const string CanSalvageMetal = PlayerStatCodes.CAN_SALVAGE_METAL;
             public const string CropDropRate = PlayerStatCodes.CROP_DROP_RATE;
+            public const string CuttingGrowthRate = PlayerStatCodes.CUTTING_GROWTH_RATE;
             public const string CuttingYieldMul = PlayerStatCodes.CUTTING_YIELD_MUL;
             public const string DomesticatedAnimalNoFlee = PlayerStatCodes.DOMESTICATED_ANIMAL_NO_FLEE;
             public const string EggYieldMul = PlayerStatCodes.EGG_YIELD_MUL;

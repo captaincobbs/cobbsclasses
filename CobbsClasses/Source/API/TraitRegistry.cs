@@ -48,7 +48,8 @@ namespace CobbsClasses.Source.API
             Define("trackdecay", AttributeKind.Multiplier, -1, double.MaxValue, ["footprints"]);
             Define("carcassDrainRate", AttributeKind.Additive, -double.MaxValue, double.MaxValue, ["butchering"]);
             Define("heavyCarryMovespeedAffectedness", AttributeKind.Additive, -double.MaxValue, double.MaxValue, ["butchering"]);
-            Define("ruinedCarcassPenalty", AttributeKind.Additive, -double.MaxValue, double.MaxValue, ["butchering"]);
+            Define(TraitAttributes.ModIntegration.RuinedCarcassPenalty, AttributeKind.Multiplier, -1, 0, ["butchering"]);
+            Define(TraitAttributes.Crafting.FireclayBrickBloomeryBreakReduction, AttributeKind.Multiplier, -1, 0);
             Define("coatRaw", AttributeKind.Boolean, 0, 1, ["alchemy"]);
             Define("eatReagents", AttributeKind.Boolean, 0, 1, ["alchemy"]);
             Define("poisonPenalty", AttributeKind.Additive, -double.MaxValue, double.MaxValue, ["alchemy"]);
@@ -62,6 +63,8 @@ namespace CobbsClasses.Source.API
             Define("toolDurabilityLoss", AttributeKind.Multiplier, -1, double.MaxValue);
             Define("globalDurabilityLoss", AttributeKind.Multiplier, -1, double.MaxValue);
             Define("globalReach", AttributeKind.Additive, -100, 100);
+            Define(TraitAttributes.Gathering.CuttingGrowthRate, AttributeKind.Multiplier, -0.95, double.MaxValue);
+            Define(TraitAttributes.Gathering.FertilizerEfficiency, AttributeKind.Multiplier, -1, double.MaxValue);
         }
 
         private void Define(string code, AttributeKind kind, double minimum, double maximum, string[]? requiredMods = null)
