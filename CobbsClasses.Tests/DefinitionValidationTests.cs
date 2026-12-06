@@ -1,7 +1,9 @@
-﻿using CobbsClasses.Source.API;
+using CobbsClasses.Source.API;
 using CobbsClasses.Source.Core;
 
 using Newtonsoft.Json.Linq;
+
+using RequirementLib;
 
 namespace CobbsClasses.Tests;
 
@@ -12,7 +14,7 @@ public sealed class DefinitionValidationTests
     {
         JArray traits = JArray.Parse("""[{"code":"a","attributes":{}},{"code":"a"}]""");
         JArray classes = JArray.Parse("""[{"code":"x","traits":["a","a"]},{"code":"x"}]""");
-        DefinitionValidation.Validate(traits, classes, new TraitRegistry(), _ => { });
+        DefinitionValidation.Validate(traits, classes, new ModRequirements(_ => false), new TraitRegistry(), _ => { });
         Assert.Multiple(() =>
         {
             Assert.That(traits, Has.Count.EqualTo(1));
@@ -25,7 +27,7 @@ public sealed class DefinitionValidationTests
     public void InvalidNumericAttributesAreRemovedButUnknownNumericAttributesRemain()
     {
         JArray traits = JArray.Parse("""[{"code":"a","attributes":{"bad":"str","test:flag":1}}]""");
-        DefinitionValidation.Validate(traits, [], new TraitRegistry(), _ => { });
+        DefinitionValidation.Validate(traits, [], new ModRequirements(_ => false), new TraitRegistry(), _ => { });
         Assert.Multiple(() =>
         {
             Assert.That(traits[0]!["attributes"]!["bad"], Is.Null);
@@ -39,7 +41,7 @@ public sealed class DefinitionValidationTests
     public void ExternalTraitReferencesAreRetained()
     {
         JArray classes = JArray.Parse("""[{"code":"x","traits":["external","missing"]}]""");
-        DefinitionValidation.Validate([], classes, new TraitRegistry(), _ => { }, ["external"]);
+        DefinitionValidation.Validate([], classes, new ModRequirements(_ => false), new TraitRegistry(), _ => { }, ["external"]);
         Assert.That(((JArray)classes[0]!["traits"]!).Values<string>(), Is.EqualTo(expected));
     }
 

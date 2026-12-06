@@ -1,16 +1,19 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
 using CobbsClasses.Source.API;
 
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+
+using RequirementLib;
 
 namespace CobbsClasses.Source.Core
 {
     internal static class DefinitionValidation
     {
-        internal static void Validate(JArray traits, JArray classes, TraitRegistry registry, Action<string> warn, IEnumerable<string>? externalTraits = null)
+        internal static void Validate(JArray traits, JArray classes, ModRequirements requirements, TraitRegistry registry, Action<string> warn, IEnumerable<string>? externalTraits = null)
         {
             HashSet<string> traitCodes = Unique(traits, "trait", warn);
             if (externalTraits is not null)
@@ -21,7 +24,7 @@ namespace CobbsClasses.Source.Core
             foreach (JObject trait in traits.OfType<JObject>())
             {
                 string code = (string)trait["code"]!;
-                ValidateRequirements(trait, warn);
+                ValidateRequirements(trait, requirements, warn);
                 if (trait["attributes"] is not JObject)
                 {
                     trait["attributes"] = new JObject();
@@ -31,7 +34,7 @@ namespace CobbsClasses.Source.Core
                 {
                     foreach (JToken modifier in modifiers.ToArray())
                     {
-                        if (modifier is not JObject entry || !ValidateRequirements(entry, warn))
+                        if (modifier is not JObject entry || !ValidateRequirements(entry, requirements, warn))
                         {
                             modifier.Remove();
                             continue;
@@ -44,8 +47,8 @@ namespace CobbsClasses.Source.Core
 
             foreach (JObject characterClass in classes.OfType<JObject>())
             {
-                ValidateRequirements(characterClass, warn);
-                ValidateRequirements(characterClass, warn, "mandatoryMods");
+                ValidateRequirements(characterClass, requirements, warn);
+                ValidateRequirements(characterClass, requirements, warn, "mandatoryMods");
                 if (characterClass["enabled"] is JToken enabled && enabled.Type != JTokenType.Boolean)
                 {
                     characterClass["enabled"] = false;
@@ -61,7 +64,7 @@ namespace CobbsClasses.Source.Core
                 {
                     foreach (JToken entry in conditional.ToArray())
                     {
-                        if (entry is not JObject condition || !ValidateRequirements(condition, warn))
+                        if (entry is not JObject condition || !ValidateRequirements(condition, requirements, warn))
                         {
                             entry.Remove();
                             continue;
@@ -89,21 +92,23 @@ namespace CobbsClasses.Source.Core
             return codes;
         }
 
-        private static bool ValidateRequirements(JObject definition, Action<string> warn, string key = "requiresMods")
+        private static bool ValidateRequirements(JObject definition, ModRequirements requirements, Action<string> warn, string key = "requiresMods")
         {
             if (definition[key] is not JToken requirement)
             {
                 return true;
             }
 
-            if (requirement is JObject conditions && conditions.Properties().All(condition =>
-                condition.Name is "allOf" or "anyOf" or "noneOf" && condition.Value is JArray mods &&
-                mods.All(mod => mod.Type == JTokenType.String && !string.IsNullOrWhiteSpace((string?)mod))))
+            try
             {
+                requirements.Matches(requirement);
                 return true;
             }
+            catch (JsonException exception)
+            {
+                warn($"Invalid mod requirements on {definition["code"] ?? new JValue("modifier")}; requirement will never match. {exception.Message}");
+            }
 
-            warn($"Invalid mod requirements on {definition["code"] ?? new JValue("modifier")}; requirement will never match.");
             definition[key] = new JObject { ["anyOf"] = new JArray() };
             return false;
         }

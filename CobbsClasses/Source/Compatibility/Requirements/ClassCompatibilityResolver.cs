@@ -1,20 +1,22 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
 using Newtonsoft.Json.Linq;
 
+using RequirementLib;
+
 namespace CobbsClasses.Source.Compatibility.Requirements
 {
     internal static class ClassCompatibilityResolver
     {
-        public static void Resolve(JArray classes, HashSet<string> unavailable, Func<string, bool> isEnabled,
+        public static void Resolve(JArray classes, HashSet<string> unavailable, ModRequirements requirements,
             Func<string, bool> manuallyDisabled, bool ignoreRequirements)
         {
             foreach (JObject characterClass in classes.OfType<JObject>())
             {
                 string code = (string?)characterClass["code"] ?? throw new FormatException("Class code missing.");
-                if (manuallyDisabled(code) || !ModRequirementEvaluator.Matches(characterClass["mandatoryMods"], isEnabled) || (!ignoreRequirements && !ModRequirementEvaluator.Matches(characterClass["requiresMods"], isEnabled)))
+                if (manuallyDisabled(code) || !requirements.Matches(characterClass["mandatoryMods"]) || (!ignoreRequirements && !requirements.Matches(characterClass["requiresMods"])))
                 {
                     characterClass["enabled"] = false;
                 }
@@ -28,7 +30,7 @@ namespace CobbsClasses.Source.Compatibility.Requirements
                 {
                     foreach (JObject entry in conditional.OfType<JObject>())
                     {
-                        if (!ModRequirementEvaluator.Matches(entry["requiresMods"], isEnabled) || entry["traits"] is not JArray additions)
+                        if (!requirements.Matches(entry["requiresMods"]) || entry["traits"] is not JArray additions)
                         {
                             continue;
                         }

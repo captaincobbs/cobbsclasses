@@ -1,12 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
+    <ShouldUnsetParentConfigurationAndPlatform>false</ShouldUnsetParentConfigurationAndPlatform>
+    <RequirementLibProject Condition="'$(RequirementLibProject)' == ''">$(MSBuildThisFileDirectory)../../RequirementLib/RequirementLib/RequirementLib.csproj</RequirementLibProject>
 	<TargetFramework>net10.0</TargetFramework>
 	<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 	<OutputPath>bin\$(Configuration)\Mods\mod</OutputPath>
 	<Nullable>enable</Nullable>
     <AttributesLibProject Condition="'$(AttributesLibProject)' == ''">$(MSBuildThisFileDirectory)../../AttributeLib/AttributesLib/AttributesLib.csproj</AttributesLibProject>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(RequirementLibProject)" Private="false" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="$(AttributesLibProject)" Private="false" />

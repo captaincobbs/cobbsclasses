@@ -14,6 +14,8 @@ using HarmonyLib;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
+using RequirementLib;
+
 using Vintagestory.API.Common;
 using Vintagestory.GameContent;
 
@@ -38,6 +40,9 @@ namespace CobbsClasses.Source.Compatibility.Requirements
 
         public override void Start(ICoreAPI api)
         {
+            RequirementLibModSystem library = api.ModLoader.GetModSystem<RequirementLibModSystem>();
+            library.DeferAssetFiltering("config/traits.json", "cobbsclasses");
+            library.DeferAssetFiltering("config/characterclasses.json", "cobbsclasses");
             lock (PatchLock)
             {
                 if (registered)
@@ -128,11 +133,11 @@ namespace CobbsClasses.Source.Compatibility.Requirements
                 JObject configLib = ReadOptions(___api, "class-options.json");
                 JObject imm = ReadOptions(___api, "imm-class-options.json");
                 bool Option(string key) => (bool?)configLib[key] == true || (bool?)imm[key] == true;
-                bool IsEnabled(string modId) => ___api.ModLoader.IsModEnabled(modId);
+                ModRequirements requirements = ___api.ModLoader.GetModSystem<RequirementLibModSystem>().Requirements;
 
-                DefinitionValidation.Validate(serverTraits, serverClasses, CobbsClassesAPI.For(___api)?.Attributes ?? new TraitRegistry(), message => ___api.Logger.Warning("CobbsClasses: " + message), ExternalTraitCodes(___api));
-                HashSet<string> unavailable = TraitCompatibilityResolver.Resolve(serverTraits, IsEnabled);
-                ClassCompatibilityResolver.Resolve(serverClasses, unavailable, IsEnabled, code => Option(code + "-disable-class"), Option("ignore-class-mod-requirements"));
+                DefinitionValidation.Validate(serverTraits, serverClasses, requirements, CobbsClassesAPI.For(___api)?.Attributes ?? new TraitRegistry(), message => ___api.Logger.Warning("CobbsClasses: " + message), ExternalTraitCodes(___api));
+                HashSet<string> unavailable = TraitCompatibilityResolver.Resolve(serverTraits, requirements);
+                ClassCompatibilityResolver.Resolve(serverClasses, unavailable, requirements, code => Option(code + "-disable-class"), Option("ignore-class-mod-requirements"));
 
                 bool frameworkOnly = Option("framework-only-mode");
                 bool disableVanilla = !frameworkOnly && ((bool?)configLib["disable-vanilla-classes"] ?? true) && ((bool?)imm["disable-vanilla-classes"] ?? true);

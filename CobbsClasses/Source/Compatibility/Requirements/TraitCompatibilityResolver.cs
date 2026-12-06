@@ -1,14 +1,16 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
 using Newtonsoft.Json.Linq;
 
+using RequirementLib;
+
 namespace CobbsClasses.Source.Compatibility.Requirements
 {
     internal static class TraitCompatibilityResolver
     {
-        public static HashSet<string> Resolve(JArray traits, Func<string, bool> isEnabled)
+        public static HashSet<string> Resolve(JArray traits, ModRequirements requirements)
         {
             HashSet<string> unavailable = new(StringComparer.Ordinal);
             foreach (JObject trait in traits.OfType<JObject>())
@@ -19,7 +21,7 @@ namespace CobbsClasses.Source.Compatibility.Requirements
                     attributes = [];
                     trait["attributes"] = attributes;
                 }
-                if (!ModRequirementEvaluator.Matches(trait["requiresMods"], isEnabled))
+                if (!requirements.Matches(trait["requiresMods"]))
                 {
                     unavailable.Add(code);
                     attributes.RemoveAll();
@@ -28,7 +30,7 @@ namespace CobbsClasses.Source.Compatibility.Requirements
                 {
                     foreach (JObject modifier in modifiers.OfType<JObject>())
                     {
-                        if (!ModRequirementEvaluator.Matches(modifier["requiresMods"], isEnabled))
+                        if (!requirements.Matches(modifier["requiresMods"]))
                         {
                             continue;
                         }

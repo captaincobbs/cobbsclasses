@@ -1,8 +1,10 @@
-﻿using CobbsClasses.Source.API;
+using CobbsClasses.Source.API;
 using CobbsClasses.Source.Compatibility.Requirements;
 using CobbsClasses.Source.Core;
 
 using Newtonsoft.Json.Linq;
+
+using RequirementLib;
 
 using Vintagestory.API.Datastructures;
 
@@ -25,7 +27,7 @@ public sealed class ClassAssetIntegrationTests
         List<string> warnings = [];
         int traitCount = traits.Count;
         int classCount = classes.Count;
-        DefinitionValidation.Validate(traits, classes, new TraitRegistry(), warnings.Add);
+        DefinitionValidation.Validate(traits, classes, new ModRequirements(_ => false), new TraitRegistry(), warnings.Add);
 
         Assert.Multiple(() =>
         {
@@ -41,9 +43,9 @@ public sealed class ClassAssetIntegrationTests
     public void ShippedAssetsResolveAndRoundTrip(bool simulateAllModsPresent, bool ignoreClassRequirements)
     {
         (JArray? traits, JArray? classes) = ReadAssets();
-        DefinitionValidation.Validate(traits, classes, new TraitRegistry(), _ => { });
-        HashSet<string> unavailable = TraitCompatibilityResolver.Resolve(traits, _ => simulateAllModsPresent);
-        ClassCompatibilityResolver.Resolve(classes, unavailable, _ => simulateAllModsPresent, _ => false, ignoreClassRequirements);
+        DefinitionValidation.Validate(traits, classes, new ModRequirements(_ => false), new TraitRegistry(), _ => { });
+        HashSet<string> unavailable = TraitCompatibilityResolver.Resolve(traits, new ModRequirements(_ => simulateAllModsPresent));
+        ClassCompatibilityResolver.Resolve(classes, unavailable, new ModRequirements(_ => simulateAllModsPresent), _ => false, ignoreClassRequirements);
         DefinitionValidation.EnsureAvailable(classes, _ => { });
 
         HashSet<string> known = [.. traits.OfType<JObject>().Select(trait => (string)trait["code"]!)];
@@ -93,9 +95,9 @@ public sealed class ClassAssetIntegrationTests
     public void DisablingAllClassesLeavesEmergencyCommoner()
     {
         (JArray? traits, JArray? classes) = ReadAssets();
-        DefinitionValidation.Validate(traits, classes, new TraitRegistry(), _ => { });
-        HashSet<string> unavailable = TraitCompatibilityResolver.Resolve(traits, _ => false);
-        ClassCompatibilityResolver.Resolve(classes, unavailable, _ => false, _ => true, false);
+        DefinitionValidation.Validate(traits, classes, new ModRequirements(_ => false), new TraitRegistry(), _ => { });
+        HashSet<string> unavailable = TraitCompatibilityResolver.Resolve(traits, new ModRequirements(_ => false));
+        ClassCompatibilityResolver.Resolve(classes, unavailable, new ModRequirements(_ => false), _ => true, false);
         DefinitionValidation.EnsureAvailable(classes, _ => { });
         Assert.That(EnabledClasses(classes).Select(entry => (string?)entry["code"]), Is.EqualTo(expected));
     }
