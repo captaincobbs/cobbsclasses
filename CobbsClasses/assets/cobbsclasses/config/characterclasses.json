@@ -178,10 +178,13 @@
       "butcher-leatherworker"
     ],
     "gear": [
-      { "type": "item", "code": "game:clothes-shoulder-apronplain" },
-      { "type": "item", "code": "game:clothes-upperbody-surgeon" },
-      { "type": "item", "code": "game:clothes-lowerbody-marketeer" },
-      { "type": "item", "code": "game:clothes-foot-surgeon" }
+      { "type": "item", "code": "game:clothes-head-messengers-hat" },
+      { "type": "item", "code": "game:clothes-upperbody-messenger-shirt" },
+      { "type": "item", "code": "game:clothes-upperbodyover-surgeon" },
+      { "type": "item", "code": "game:clothes-lowerbody-jailor-pants" },
+      { "type": "item", "code": "game:clothes-foot-jailor-boots" },
+      { "type": "item", "code": "game:clothes-hand-heavy-leather-gloves" },
+      { "type": "item", "code": "game:clothes-waist-heavy-tool-belt" }
     ],
     "requiresMods": {
       "allOf": [
@@ -428,9 +431,13 @@
       "noble-sculptor"
     ],
     "gear": [
-      { "type": "item", "code": "game:clothes-upperbodyover-nomad-mantle" },
-      { "type": "item", "code": "game:clothes-lowerbody-nomad-trousers" },
-      { "type": "item", "code": "game:clothes-foot-nomad-boots" },
+      { "type": "item", "code": "game:clothes-head-noble-fillet" },
+      { "type": "item", "code": "game:clothes-shoulder-noble-fur-collar" },
+      { "type": "item", "code": "game:clothes-upperbody-noble-shirt" },
+      { "type": "item", "code": "game:clothes-lowerbody-noble-pants" },
+      { "type": "item", "code": "game:clothes-emblem-royal-pin" },
+      { "type": "item", "code": "game:clothes-hand-noble-riding-gloves" },
+      { "type": "item", "code": "game:clothes-foot-noble-shoes" },
       { "type": "item", "code": "game:clothes-waist-noble-sash" }
     ]
   },
