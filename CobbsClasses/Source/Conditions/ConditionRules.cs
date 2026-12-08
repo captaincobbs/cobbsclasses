@@ -7,16 +7,16 @@ namespace CobbsClasses.Source.Conditions
     {
         private static readonly (string Input, string Output)[] StandardStats =
         [
-            (TraitAttributes.Movement.MoveSpeed, TraitAttributes.Movement.Walkspeed),
-            (TraitAttributes.Combat.GlobalDamage, TraitAttributes.Combat.GlobalDamage),
-            (TraitAttributes.Tools.GlobalSpeedMul, TraitAttributes.Tools.GlobalSpeedMul),
-            (TraitAttributes.Tools.MiningSpeedMul, TraitAttributes.Tools.MiningSpeedMul),
-            (TraitAttributes.Survival.HealthRegenRate, TraitAttributes.Survival.HealthRegenRate),
-            (TraitAttributes.Survival.Hungerrate, TraitAttributes.Survival.Hungerrate),
-            (TraitAttributes.Combat.RangedWeaponsAcc, TraitAttributes.Combat.RangedWeaponsAcc),
-            (TraitAttributes.Combat.DamageResistance, TraitAttributes.Combat.DamageResistance),
-            (TraitAttributes.Survival.ColdTemperatureRange, TraitAttributes.Survival.ColdTemperatureRange),
-            (TraitAttributes.Movement.SwimSpeed, TraitAttributes.Movement.SwimSpeed)
+            (TraitAttributes.Movement.MOVE_SPEED, TraitAttributes.Movement.WALK_SPEED),
+            (TraitAttributes.Combat.GLOBAL_DAMAGE, TraitAttributes.Combat.GLOBAL_DAMAGE),
+            (TraitAttributes.Tools.GLOBAL_SPEED_MUL, TraitAttributes.Tools.GLOBAL_SPEED_MUL),
+            (TraitAttributes.Tools.MINING_SPEED_MUL, TraitAttributes.Tools.MINING_SPEED_MUL),
+            (TraitAttributes.Survival.HEALTH_REGEN_RATE, TraitAttributes.Survival.HEALTH_REGEN_RATE),
+            (TraitAttributes.Survival.HUNGER_RATE, TraitAttributes.Survival.HUNGER_RATE),
+            (TraitAttributes.Combat.RANGED_WEAPONS_ACC, TraitAttributes.Combat.RANGED_WEAPONS_ACC),
+            (TraitAttributes.Combat.DAMAGE_RESISTANCE, TraitAttributes.Combat.DAMAGE_RESISTANCE),
+            (TraitAttributes.Survival.COLD_TEMPERATURE_RANGE, TraitAttributes.Survival.COLD_TEMPERATURE_RANGE),
+            (TraitAttributes.Movement.SWIM_SPEED, TraitAttributes.Movement.SWIM_SPEED)
         ];
 
         private readonly (string Input, string Output)[] rules;

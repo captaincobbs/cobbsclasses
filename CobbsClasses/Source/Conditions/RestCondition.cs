@@ -27,7 +27,7 @@ namespace CobbsClasses.Source.Conditions
 
         public void Evaluate(in ConditionContext context, ConditionalModifiers modifiers)
         {
-            if (context.Stats.GetBlended(TraitAttributes.Survival.UnrestedSpeedPenalty) <= 1f)
+            if (context.Stats.GetBlended(TraitAttributes.Survival.UNRESTED_SPEED_PENALTY) <= 1f)
             {
                 states.Remove(context.Entity);
                 return;
@@ -85,7 +85,7 @@ namespace CobbsClasses.Source.Conditions
 
             double elapsed = Math.Max(0d, now - state.LastRest);
             float penalty = (float)Math.Min(maximumPenalty, elapsed * penaltyPerDay);
-            modifiers.Add(TraitAttributes.Movement.Walkspeed, -penalty);
+            modifiers.Add(TraitAttributes.Movement.WALK_SPEED, -penalty);
         }
     }
 }

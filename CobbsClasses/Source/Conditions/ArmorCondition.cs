@@ -9,21 +9,21 @@ namespace CobbsClasses.Source.Conditions
     {
         private static readonly (string Input, string Output)[] Stats =
         [
-            (TraitAttributes.Movement.MoveSpeed, TraitAttributes.Movement.Walkspeed),
-            (TraitAttributes.Movement.SneakSpeed, TraitAttributes.Movement.SneakSpeed),
-            (TraitAttributes.Survival.HealthRegenRate, TraitAttributes.Survival.HealthRegenRate),
-            (TraitAttributes.Survival.HealthRegenFlat, TraitAttributes.Survival.HealthRegenFlat),
-            (TraitAttributes.Gathering.AnimalSeekingRange, TraitAttributes.Gathering.AnimalSeekingRange),
-            (TraitAttributes.Equipment.ArmorProtection, TraitAttributes.Equipment.ArmorProtection),
-            (TraitAttributes.Equipment.ArmorFlatProtection, TraitAttributes.Equipment.ArmorFlatProtection),
-            (TraitAttributes.Equipment.ArmorWalkSpeedAffectedness, TraitAttributes.Equipment.ArmorWalkSpeedAffectedness),
-            (TraitAttributes.Equipment.ArmorHungerAffectedness, TraitAttributes.Equipment.ArmorHungerAffectedness),
-            (TraitAttributes.Equipment.ArmorHealingAffectedness, TraitAttributes.Equipment.ArmorHealingAffectedness),
-            (TraitAttributes.Equipment.ArmorRangedAffectedness, TraitAttributes.Equipment.ArmorRangedAffectedness),
-            ("toolSpeed", TraitAttributes.Tools.ToolSpeedMul),
-            (TraitAttributes.Combat.GlobalDamage, TraitAttributes.Combat.GlobalDamage),
-            (TraitAttributes.Survival.Hungerrate, TraitAttributes.Survival.Hungerrate),
-            (TraitAttributes.Movement.SwimSpeed, TraitAttributes.Movement.SwimSpeed)
+            (TraitAttributes.Movement.MOVE_SPEED, TraitAttributes.Movement.WALK_SPEED),
+            (TraitAttributes.Movement.SNEAK_SPEED, TraitAttributes.Movement.SNEAK_SPEED),
+            (TraitAttributes.Survival.HEALTH_REGEN_RATE, TraitAttributes.Survival.HEALTH_REGEN_RATE),
+            (TraitAttributes.Survival.HEALTH_REGEN_FLAT, TraitAttributes.Survival.HEALTH_REGEN_FLAT),
+            (TraitAttributes.Gathering.ANIMAL_SEEKING_RANGE, TraitAttributes.Gathering.ANIMAL_SEEKING_RANGE),
+            (TraitAttributes.Equipment.ARMOR_PROTECTION, TraitAttributes.Equipment.ARMOR_PROTECTION),
+            (TraitAttributes.Equipment.ARMOR_FLAT_PROTECTION, TraitAttributes.Equipment.ARMOR_FLAT_PROTECTION),
+            (TraitAttributes.Equipment.ARMOR_WALK_SPEED_AFFECTEDNESS, TraitAttributes.Equipment.ARMOR_WALK_SPEED_AFFECTEDNESS),
+            (TraitAttributes.Equipment.ARMOR_HUNGER_AFFECTEDNESS, TraitAttributes.Equipment.ARMOR_HUNGER_AFFECTEDNESS),
+            (TraitAttributes.Equipment.ARMOR_HEALING_AFFECTEDNESS, TraitAttributes.Equipment.ARMOR_HEALING_AFFECTEDNESS),
+            (TraitAttributes.Equipment.ARMOR_RANGED_AFFECTEDNESS, TraitAttributes.Equipment.ARMOR_RANGED_AFFECTEDNESS),
+            ("toolSpeed", TraitAttributes.Tools.TOOL_SPEED_MUL),
+            (TraitAttributes.Combat.GLOBAL_DAMAGE, TraitAttributes.Combat.GLOBAL_DAMAGE),
+            (TraitAttributes.Survival.HUNGER_RATE, TraitAttributes.Survival.HUNGER_RATE),
+            (TraitAttributes.Movement.SWIM_SPEED, TraitAttributes.Movement.SWIM_SPEED)
         ];
 
         private static readonly ConditionRules Unarmored = ConditionRules.WithSuffix("Unarmored", Stats);

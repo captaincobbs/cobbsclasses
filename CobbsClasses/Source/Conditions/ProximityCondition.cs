@@ -8,14 +8,14 @@ namespace CobbsClasses.Source.Conditions
     {
         private readonly double radiusSquared = radius * radius;
         private static readonly ConditionRules Alone = new(
-            (TraitAttributes.Movement.MoveSpeedAlone, TraitAttributes.Movement.Walkspeed),
-            (TraitAttributes.Movement.JumpHeightMulAlone, TraitAttributes.Movement.JumpHeightMul),
-            (TraitAttributes.Survival.HungerrateAlone, TraitAttributes.Survival.Hungerrate));
+            (TraitAttributes.Movement.MOVE_SPEED_ALONE, TraitAttributes.Movement.WALK_SPEED),
+            (TraitAttributes.Movement.JUMP_HEIGHT_MUL_ALONE, TraitAttributes.Movement.JUMP_HEIGHT_MUL),
+            (TraitAttributes.Survival.HUNGERRATE_ALONE, TraitAttributes.Survival.HUNGER_RATE));
 
         public void Evaluate(in ConditionContext context, ConditionalModifiers modifiers)
         {
             bool hasAloneBonus = Alone.HasAny(context.Stats);
-            float nearbyLoss = context.Stats.GetBlended(TraitAttributes.Survival.StabilityLossFromPlayers) - 1f;
+            float nearbyLoss = context.Stats.GetBlended(TraitAttributes.Survival.STABILITY_LOSS_FROM_PLAYERS) - 1f;
             if (!hasAloneBonus && nearbyLoss == 0f)
             {
                 return;
@@ -30,9 +30,9 @@ namespace CobbsClasses.Source.Conditions
                 }
 
                 hasNearbyPlayer = true;
-                if (nearbyLoss != 0f && other.Entity.Stats.GetBlended(TraitAttributes.Survival.StabilityLossFromPlayers) == 1f)
+                if (nearbyLoss != 0f && other.Entity.Stats.GetBlended(TraitAttributes.Survival.STABILITY_LOSS_FROM_PLAYERS) == 1f)
                 {
-                    modifiers.Add(TraitAttributes.Survival.EnvironmentStabilityChange, nearbyLoss);
+                    modifiers.Add(TraitAttributes.Survival.ENVIRONMENT_STABILITY_CHANGE, nearbyLoss);
                     break;
                 }
 

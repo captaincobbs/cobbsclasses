@@ -14,9 +14,9 @@ namespace CobbsClasses.Source.Conditions
         public void Evaluate(in ConditionContext context, ConditionalModifiers modifiers)
         {
             EntityStats stats = context.Stats;
-            float surface = stats.GetBlended(TraitAttributes.Survival.SurfaceStabilityLoss) - 1f;
-            float underground = stats.GetBlended(TraitAttributes.Survival.UndergroundStabilityResistance) - 1f;
-            float darkvision = stats.GetBlended(TraitAttributes.Survival.DarkvisionStrengthUnderground) - 1f;
+            float surface = stats.GetBlended(TraitAttributes.Survival.SURFACE_STABILITY_LOSS) - 1f;
+            float underground = stats.GetBlended(TraitAttributes.Survival.UNDERGROUND_STABILITY_RESISTANCE) - 1f;
+            float darkvision = stats.GetBlended(TraitAttributes.Survival.DARKVISION_STRENGTH_UNDERGROUND) - 1f;
             if (surface == 0f && underground == 0f && darkvision == 0f && !Outside.HasAny(stats) && !Indoors.HasAny(stats) && !Underground.HasAny(stats))
             {
                 return;
@@ -31,8 +31,8 @@ namespace CobbsClasses.Source.Conditions
 
             if (IsUnderground(position.Y))
             {
-                modifiers.Add(TraitAttributes.Survival.EnvironmentStabilityResistance, underground);
-                modifiers.Add(TraitAttributes.Survival.DarkvisionStrength, darkvision);
+                modifiers.Add(TraitAttributes.Survival.ENVIRONMENT_STABILITY_RESISTANCE, underground);
+                modifiers.Add(TraitAttributes.Survival.DARKVISION_STRENGTH, darkvision);
                 Underground.Apply(stats, modifiers);
             }
             else
@@ -43,10 +43,10 @@ namespace CobbsClasses.Source.Conditions
 
         internal static void EvaluateCreativeDarkvision(in ConditionContext context, ConditionalModifiers modifiers)
         {
-            float darkvision = context.Stats.GetBlended(TraitAttributes.Survival.DarkvisionStrengthUnderground) - 1f;
+            float darkvision = context.Stats.GetBlended(TraitAttributes.Survival.DARKVISION_STRENGTH_UNDERGROUND) - 1f;
             if (darkvision != 0f && IsUnderground(context.Entity.Pos.Y))
             {
-                modifiers.Add(TraitAttributes.Survival.DarkvisionStrength, darkvision);
+                modifiers.Add(TraitAttributes.Survival.DARKVISION_STRENGTH, darkvision);
             }
         }
 

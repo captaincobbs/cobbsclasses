@@ -16,7 +16,7 @@ namespace CobbsClasses.Source.Conditions
             if (entity.Controls.Sprint)
             {
                 Sprinting.Apply(context.Stats, modifiers);
-                modifiers.Add(TraitAttributes.Survival.Hungerrate, context.Stats.GetBlended(TraitAttributes.Survival.SprintHungerRate) - 1f);
+                modifiers.Add(TraitAttributes.Survival.HUNGER_RATE, context.Stats.GetBlended(TraitAttributes.Survival.SPRINT_HUNGER_RATE) - 1f);
             }
 
             if (entity.Controls.Sneak)
