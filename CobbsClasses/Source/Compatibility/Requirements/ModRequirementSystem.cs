@@ -23,36 +23,37 @@ namespace CobbsClasses.Source.Compatibility.Requirements
 {
     public sealed class ModRequirementSystem : ModSystem
     {
-        private const string HarmonyOwner = "cobbsclasses.modrequirements";
-        private const string WorldKey = "cobbsclasses:resolvedClassDefinitions";
-        private const string TraitPath = "cobbsclasses:config/traits.json";
-        private const string ClassPath = "cobbsclasses:config/characterclasses.json";
-        private static readonly Lock PatchLock = new();
-        private static int users;
-        private bool registered;
+        private const string HARMONY_OWNER = "cobbsclasses.modrequirements";
+        private const string WORLD_KEY = "cobbsclasses:resolvedClassDefinitions";
+        private const string TRAIT_PATH = "cobbsclasses:config/traits.json";
+        private const string CLASS_PATH = "cobbsclasses:config/characterclasses.json";
+        private static readonly Lock _patchLock = new();
+        private static int _users;
+        private bool _registered;
         private sealed class OriginalAssets
         {
             public string Traits = "";
             public string Classes = "";
         }
 
-        private static readonly ConditionalWeakTable<ICoreAPI, OriginalAssets> Originals = [];
+        private static readonly ConditionalWeakTable<ICoreAPI, OriginalAssets> _originals = [];
 
         public override void Start(ICoreAPI api)
         {
+            ArgumentNullException.ThrowIfNull(api);
             RequirementLibModSystem library = api.ModLoader.GetModSystem<RequirementLibModSystem>();
             library.DeferAssetFiltering("config/traits.json", "cobbsclasses");
             library.DeferAssetFiltering("config/characterclasses.json", "cobbsclasses");
-            lock (PatchLock)
+            lock (_patchLock)
             {
-                if (registered)
+                if (_registered)
                 {
                     return;
                 }
 
-                if (users == 0)
+                if (_users == 0)
                 {
-                    Harmony harmony = new(HarmonyOwner);
+                    Harmony harmony = new(HARMONY_OWNER);
                     harmony.Patch(AccessTools.Method(typeof(CharacterSystem), "loadCharacterClasses"), prefix: new HarmonyMethod(typeof(ModRequirementSystem), nameof(BeforeClassLoad)));
                     harmony.Patch(AccessTools.Method(typeof(CharacterSystem), "applyTraitAttributes"), prefix: new HarmonyMethod(typeof(ClassMigration), nameof(ClassMigration.BeforeApplyTraits)));
                     MethodInfo? join = AccessTools.Method(typeof(CharacterSystem), "Event_PlayerJoinServer");
@@ -71,7 +72,13 @@ namespace CobbsClasses.Source.Compatibility.Requirements
 
                 if (api.Side == EnumAppSide.Client)
                 {
-                    Harmony harmony = new(HarmonyOwner);
+                    Harmony harmony = new(HARMONY_OWNER);
+                    MethodInfo preview = AccessTools.Method(typeof(GuiDialogCreateCharacter), nameof(GuiDialogCreateCharacter.OnGuiOpened));
+                    if (Harmony.GetPatchInfo(preview)?.Owners.Contains(HARMONY_OWNER) != true)
+                    {
+                        harmony.Patch(preview, prefix: new HarmonyMethod(typeof(ClassMigration), nameof(ClassMigration.BeforeClassSelectionPreview)));
+                    }
+
                     foreach (MethodInfo target in new[] {
                         AccessTools.Method(typeof(CharacterSystem), "getClassTraitText"),
                         AccessTools.Method(typeof(GuiDialogCreateCharacter), "changeClass")
@@ -79,7 +86,7 @@ namespace CobbsClasses.Source.Compatibility.Requirements
                     {
                         try
                         {
-                            if (target is not null && Harmony.GetPatchInfo(target)?.Owners.Contains(HarmonyOwner) != true)
+                            if (target is not null && Harmony.GetPatchInfo(target)?.Owners.Contains(HARMONY_OWNER) != true)
                             {
                                 harmony.Patch(target, transpiler: new HarmonyMethod(typeof(TraitDescriptionOverrides), nameof(TraitDescriptionOverrides.Transpiler)));
                             }
@@ -91,20 +98,22 @@ namespace CobbsClasses.Source.Compatibility.Requirements
                     }
                 }
 
-                users++;
-                registered = true;
+                _users++;
+                _registered = true;
             }
         }
 
         private static void BeforeClassLoad(ICoreAPI ___api)
         {
+            ArgumentNullException.ThrowIfNull(___api);
             try
             {
-                IAsset traitAsset = ___api.Assets.Get(new AssetLocation(TraitPath));
-                IAsset classAsset = ___api.Assets.Get(new AssetLocation(ClassPath));
+                IAsset traitAsset = ___api.Assets.Get(new AssetLocation(TRAIT_PATH));
+                IAsset classAsset = ___api.Assets.Get(new AssetLocation(CLASS_PATH));
+                ClassMigration.Load(___api);
                 if (___api.Side == EnumAppSide.Client)
                 {
-                    string? definitions = ___api.World.Config.GetString(WorldKey);
+                    string? definitions = ___api.World.Config.GetString(WORLD_KEY);
                     if (string.IsNullOrEmpty(definitions))
                     {
                         ___api.Logger.Warning("CobbsClasses: server did not provide resolved class definitions. Using local assets.");
@@ -122,7 +131,7 @@ namespace CobbsClasses.Source.Compatibility.Requirements
                     return;
                 }
 
-                OriginalAssets original = Originals.GetValue(___api, _ => new OriginalAssets
+                OriginalAssets original = _originals.GetValue(___api, _ => new OriginalAssets
                 {
                     Traits = traitAsset.ToText(),
                     Classes = classAsset.ToText()
@@ -137,7 +146,9 @@ namespace CobbsClasses.Source.Compatibility.Requirements
 
                 DefinitionValidation.Validate(serverTraits, serverClasses, requirements, CobbsClassesAPI.For(___api)?.Attributes ?? new TraitRegistry(), message => ___api.Logger.Warning("CobbsClasses: " + message), ExternalTraitCodes(___api));
                 HashSet<string> unavailable = TraitCompatibilityResolver.Resolve(serverTraits, requirements);
-                ClassCompatibilityResolver.Resolve(serverClasses, unavailable, requirements, code => Option(code + "-disable-class"), Option("ignore-class-mod-requirements"));
+                ClassCompatibilityResolver.Resolve(serverClasses, unavailable, requirements,
+                    code => Option((code == "cobbs-noble" ? "cobbs-architect" : code) + "-disable-class"),
+                    Option("ignore-class-mod-requirements"));
 
                 bool frameworkOnly = Option("framework-only-mode");
                 bool disableVanilla = !frameworkOnly && ((bool?)configLib["disable-vanilla-classes"] ?? true) && ((bool?)imm["disable-vanilla-classes"] ?? true);
@@ -148,7 +159,6 @@ namespace CobbsClasses.Source.Compatibility.Requirements
                 {
                     DefinitionValidation.EnsureAvailable(serverClasses, message => ___api.Logger.Warning("CobbsClasses: " + message));
                 }
-                ClassMigration.Load(___api);
                 PublishClasses(___api, serverClasses);
                 JObject payload = new()
                 {
@@ -156,14 +166,14 @@ namespace CobbsClasses.Source.Compatibility.Requirements
                     ["classes"] = serverClasses,
                     ["disableVanillaClasses"] = disableVanilla
                 };
-                ___api.World.Config.SetString(WorldKey, ResolvedDefinitionEncoding.Encode(payload));
+                ___api.World.Config.SetString(WORLD_KEY, ResolvedDefinitionEncoding.Encode(payload));
                 WriteAssets(traitAsset, classAsset, serverTraits, serverClasses);
             }
             catch (Exception exception)
             {
                 if (___api.Side == EnumAppSide.Server)
                 {
-                    ___api.World.Config.RemoveAttribute(WorldKey);
+                    ___api.World.Config.RemoveAttribute(WORLD_KEY);
                 }
 
                 ___api.Logger.Error($"CobbsClasses mod requirement resolution failed: {exception}");
@@ -264,14 +274,14 @@ namespace CobbsClasses.Source.Compatibility.Requirements
 
         public override void Dispose()
         {
-            lock (PatchLock)
+            lock (_patchLock)
             {
-                if (registered)
+                if (_registered)
                 {
-                    registered = false;
-                    if (--users == 0)
+                    _registered = false;
+                    if (--_users == 0)
                     {
-                        new Harmony(HarmonyOwner).UnpatchAll(HarmonyOwner);
+                        new Harmony(HARMONY_OWNER).UnpatchAll(HARMONY_OWNER);
                         TraitDescriptionOverrides.Clear();
                     }
                 }

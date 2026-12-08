@@ -8,6 +8,7 @@ using HarmonyLib;
 
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
+using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 
 namespace CobbsClasses.Source.Patches
@@ -21,13 +22,19 @@ namespace CobbsClasses.Source.Patches
                 player?.Entity?.WatchedAttributes.GetString("characterClass") == "cobbs-potter";
         }
 
+        // Both the client interaction and the server packet reach this overload.
+        [HarmonyPatch(typeof(BlockEntityClayForm), nameof(BlockEntityClayForm.OnUseOver),
+            typeof(IPlayer), typeof(Vec3i), typeof(BlockFacing), typeof(bool))]
+        internal static class WorkPatch
+        {
+            internal static bool Prefix(BlockEntityClayForm __instance, IPlayer __0) => RecipeWorkAccess.CanWork(__instance.SelectedRecipe, __0, __instance.Api)
+                && CanSelect(__instance.SelectedRecipe, __0, __instance.Api?.World);
+        }
+
         [HarmonyPatch(typeof(BlockEntityClayForm), "CanDoRecipe")]
         internal static class MenuPatch
         {
-            internal static void Postfix(IClientWorldAccessor __0, IRecipeBase __1, ref bool __result)
-            {
-                __result = __result && CanSelect(__1, __0.Player, __0);
-            }
+            internal static void Postfix(IClientWorldAccessor __0, IRecipeBase __1, ref bool __result) => __result = __result && CanSelect(__1, __0.Player, __0);
         }
 
         [HarmonyPatch(typeof(BlockEntityClayForm), nameof(BlockEntityClayForm.OnReceivedClientPacket))]

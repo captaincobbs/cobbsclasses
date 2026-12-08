@@ -57,6 +57,7 @@ namespace CobbsClasses.Source.API
 
         public static float Combine(EntityStats? stats, IEnumerable<string?> attributes, float minimum = 0f, float maximum = float.MaxValue)
         {
+            ArgumentNullException.ThrowIfNull(attributes, nameof(attributes));
             double result = 1d;
             HashSet<string> seen = new(StringComparer.Ordinal);
             foreach (string? attribute in attributes)

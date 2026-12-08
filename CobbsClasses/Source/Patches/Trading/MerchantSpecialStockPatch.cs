@@ -28,7 +28,7 @@ namespace CobbsClasses.Source.Patches
             }
         }
 
-        private static bool Eligible(EntityPlayer player) => player.Stats.GetBlended(TraitAttributes.Trading.MerchantSpecialStock) > 1f;
+        private static bool Eligible(EntityPlayer player) => player.Stats.GetBlended(TraitAttributes.Trading.MERCHANT_SPECIAL_STOCK) > 1f;
 
         private static void FillStock(EntityTradingHumanoid trader)
         {

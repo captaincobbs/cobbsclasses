@@ -1,3 +1,5 @@
+using System;
+
 using Vintagestory.API.Common;
 using Vintagestory.GameContent;
 
@@ -31,6 +33,16 @@ namespace CobbsClasses.Source.Conditions
             if (entity.MountedOn is not null)
             {
                 Mounted.Apply(context.Stats, modifiers);
+            }
+
+            float choppingResistance = context.Stats.GetBlended(TraitAttributes.Survival.STABILITY_RESISTANCE_CHOPPING) - 1f;
+            if (choppingResistance > 0f && entity.Controls.LeftMouseDown &&
+                context.Player.CurrentBlockSelection is { } selection &&
+                context.Player.InventoryManager.ActiveHotbarSlot is { Itemstack: { } stack } toolSlot &&
+                stack.Collectible.GetTool(toolSlot) == EnumTool.Axe &&
+                entity.World.BlockAccessor.GetBlock(selection.Position).Code?.Path.StartsWith("log-grown-", StringComparison.Ordinal) == true)
+            {
+                modifiers.Add(TraitAttributes.Survival.ENVIRONMENT_STABILITY_RESISTANCE, choppingResistance);
             }
         }
     }

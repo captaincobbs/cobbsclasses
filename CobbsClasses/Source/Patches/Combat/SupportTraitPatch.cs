@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 
 using CobbsClasses.Source.API;
 using CobbsClasses.Source.Configuration;
+using CobbsClasses.Source.Conditions;
 
 using HarmonyLib;
 
@@ -20,31 +21,33 @@ namespace CobbsClasses.Source.Patches
 {
     public sealed class SupportTraitSystem : ModSystem
     {
-        private const string SpeedSource = "cobbsclasses-protector";
-        private static readonly ConditionalWeakTable<EntityPlayer, Effects> Active = [];
-        private ICoreServerAPI? server;
-        private static SystemTemporalStability? serverSideStorm;
-        private long listener;
-        private SupportDurationSettings durations = SupportDurationSettings.Defaults;
+        private const string SPEED_SOURCE = "cobbsclasses-protector";
+        private static readonly ConditionalWeakTable<EntityPlayer, Effects> _active = [];
+        private ICoreServerAPI? _server;
+        private static SystemTemporalStability? _serverSideStorm;
+        private long _listener;
+        private SupportDurationSettings _durations = SupportDurationSettings.Defaults;
 
         public override bool ShouldLoad(EnumAppSide side) => side == EnumAppSide.Server;
 
         public override void StartServerSide(ICoreServerAPI api)
         {
-            server = api;
-            api.Event.ServerRunPhase(EnumServerRunPhase.GameReady, () => durations = SupportDurationSettings.Load(api));
-            serverSideStorm = api.ModLoader.GetModSystem<SystemTemporalStability>();
+            ArgumentNullException.ThrowIfNull(api, nameof(api));
+
+            _server = api;
+            api.Event.ServerRunPhase(EnumServerRunPhase.GameReady, () => _durations = SupportDurationSettings.Load(api));
+            _serverSideStorm = api.ModLoader.GetModSystem<SystemTemporalStability>();
             api.Event.PlayerRespawn += Respawn;
-            listener = api.Event.RegisterGameTickListener(Tick, 250);
+            _listener = api.Event.RegisterGameTickListener(Tick, 250);
         }
 
         public override void Dispose()
         {
-            if (server is { } api)
+            if (_server is { } api)
             {
-                serverSideStorm = null;
+                _serverSideStorm = null;
                 api.Event.PlayerRespawn -= Respawn;
-                api.Event.UnregisterGameTickListener(listener);
+                api.Event.UnregisterGameTickListener(_listener);
                 foreach (IPlayer player in api.World.AllOnlinePlayers)
                 {
                     if (player.Entity is { } entity)
@@ -63,41 +66,38 @@ namespace CobbsClasses.Source.Patches
             harmony.CreateClassProcessor(typeof(Bandage)).Patch();
         }
 
-        private void Respawn(IServerPlayer player)
-        {
-            StartReviveProtection(player.Entity);
-        }
+        private void Respawn(IServerPlayer player) => StartReviveProtection(player.Entity);
 
         private static void StartReviveProtection(EntityPlayer entity)
         {
             Clear(entity);
             double duration = SupportDurationSettings.Milliseconds(Settings(entity).ReviveProtectionSeconds);
-            if (duration > 0d && Bonus(entity, TraitAttributes.Combat.DamageReductionPostRevive) > 0f)
+            if (duration > 0d && Bonus(entity, TraitAttributes.Combat.DAMAGE_REDUCTION_POST_REVIVE) > 0f)
             {
-                Active.GetOrCreateValue(entity).ReviveUntil = entity.World.ElapsedMilliseconds + duration;
+                _active.GetOrCreateValue(entity).ReviveUntil = entity.World.ElapsedMilliseconds + duration;
             }
         }
 
         private static void Clear(EntityPlayer player)
         {
-            if (Active.TryGetValue(player, out Effects? effects) && effects.SpeedActive)
+            if (_active.TryGetValue(player, out Effects? effects) && effects.SpeedActive)
             {
-                player.Stats.Remove(TraitAttributes.Movement.Walkspeed, SpeedSource);
+                player.Stats.Remove(TraitAttributes.Movement.WALK_SPEED, SPEED_SOURCE);
             }
-            Active.Remove(player);
+            _active.Remove(player);
         }
 
         private void Tick(float _)
         {
-            if (server is null)
+            if (_server is null)
             {
                 return;
             }
 
-            long now = server.World.ElapsedMilliseconds;
-            foreach (IPlayer player in server.World.AllOnlinePlayers)
+            long now = _server.World.ElapsedMilliseconds;
+            foreach (IPlayer player in _server.World.AllOnlinePlayers)
             {
-                if (player.Entity is not { } entity || !Active.TryGetValue(entity, out Effects? effects))
+                if (player.Entity is not { } entity || !_active.TryGetValue(entity, out Effects? effects))
                 {
                     continue;
                 }
@@ -110,7 +110,7 @@ namespace CobbsClasses.Source.Patches
 
                 if (effects.SpeedActive && now >= effects.SpeedUntil)
                 {
-                    entity.Stats.Remove(TraitAttributes.Movement.Walkspeed, SpeedSource);
+                    entity.Stats.Remove(TraitAttributes.Movement.WALK_SPEED, SPEED_SOURCE);
                     effects.SpeedActive = false;
                 }
 
@@ -128,7 +128,7 @@ namespace CobbsClasses.Source.Patches
         }
 
         private static float Bonus(EntityPlayer player, string stat) => TraitMath.GetAdditive(player.Stats, stat);
-        private static SupportDurationSettings Settings(EntityPlayer player) => player.Api?.ModLoader.GetModSystem<SupportTraitSystem>()?.durations ?? SupportDurationSettings.Defaults;
+        private static SupportDurationSettings Settings(EntityPlayer player) => player.Api?.ModLoader.GetModSystem<SupportTraitSystem>()?._durations ?? SupportDurationSettings.Defaults;
 
         private static bool Nearby(EntityPlayer center, IPlayer candidate, double radius)
         {
@@ -167,19 +167,26 @@ namespace CobbsClasses.Source.Patches
                 }
 
                 long now = victim.World.ElapsedMilliseconds;
-                if (victim is EntityPlayer stormPlayer && Bonus(stormPlayer, TraitAttributes.Combat.DamageReductionTemporalStorm) is > 0f and var stormReduction && serverSideStorm?.StormData?.nowStormActive == true)
+                if (victim is EntityPlayer ally && Bonus(ally, CommanderCondition.CreatureProtection) is > 0f and var protectionBonus &&
+                    __0.GetCauseEntity() is { } creature &&
+                    ((ICoreServerAPI)victim.Api).ModLoader.GetModSystem<NobleTraits>()?.IsCreature(creature) == true)
+                {
+                    __1 *= 1f - protectionBonus;
+                }
+
+                if (victim is EntityPlayer stormPlayer && Bonus(stormPlayer, TraitAttributes.Combat.DAMAGE_REDUCTION_TEMPORAL_STORM) is > 0f and var stormReduction && _serverSideStorm?.StormData?.nowStormActive == true)
                 {
                     __1 *= 1f - Math.Clamp(stormReduction, 0f, 1f);
                 }
 
-                if (victim is EntityPlayer protectedPlayer && Active.TryGetValue(protectedPlayer, out Effects? protection) && now < protection.ReviveUntil)
+                if (victim is EntityPlayer protectedPlayer && _active.TryGetValue(protectedPlayer, out Effects? protection) && now < protection.ReviveUntil)
                 {
-                    __1 *= 1f - Math.Clamp(Bonus(protectedPlayer, TraitAttributes.Combat.DamageReductionPostRevive), 0f, 1f);
+                    __1 *= 1f - Math.Clamp(Bonus(protectedPlayer, TraitAttributes.Combat.DAMAGE_REDUCTION_POST_REVIVE), 0f, 1f);
                 }
 
-                if (__0.GetCauseEntity() is EntityPlayer defender && Active.TryGetValue(defender, out Effects? effects) && now < effects.RetaliateUntil && ReferenceEquals(victim, effects.Attacker))
+                if (__0.GetCauseEntity() is EntityPlayer defender && _active.TryGetValue(defender, out Effects? effects) && now < effects.RetaliateUntil && ReferenceEquals(victim, effects.Attacker))
                 {
-                    __1 *= Math.Max(0f, 1f + Bonus(defender, TraitAttributes.Combat.DamageToHostiles));
+                    __1 *= Math.Max(0f, 1f + Bonus(defender, TraitAttributes.Combat.DAMAGE_TO_HOSTILES));
                 }
             }
         }
@@ -202,21 +209,21 @@ namespace CobbsClasses.Source.Patches
                         continue;
                     }
 
-                    float speed = Bonus(defender, TraitAttributes.Movement.MovespeedFromProtector);
+                    float speed = Bonus(defender, TraitAttributes.Movement.MOVE_SPEED_FROM_PROTECTOR);
                     double sprintDuration = SupportDurationSettings.Milliseconds(Settings(defender).ProtectorSprintSeconds);
-                    double retaliation = Bonus(defender, TraitAttributes.Combat.DamageToHostiles) > 0f ? SupportDurationSettings.Milliseconds(Settings(defender).ProtectorRetaliationSeconds) : 0d;
+                    double retaliation = Bonus(defender, TraitAttributes.Combat.DAMAGE_TO_HOSTILES) > 0f ? SupportDurationSettings.Milliseconds(Settings(defender).ProtectorRetaliationSeconds) : 0d;
                     if ((speed <= 0f || sprintDuration <= 0d) && retaliation <= 0d)
                     {
                         continue;
                     }
 
-                    Effects effects = Active.GetOrCreateValue(defender);
+                    Effects effects = _active.GetOrCreateValue(defender);
                     if (speed > 0f && sprintDuration > 0d && now >= effects.NextSprint)
                     {
                         effects.SpeedUntil = now + sprintDuration;
                         effects.NextSprint = effects.SpeedUntil + 5000d;
                         effects.SpeedActive = true;
-                        defender.Stats.Set(TraitAttributes.Movement.Walkspeed, SpeedSource, speed, persistent: false);
+                        defender.Stats.Set(TraitAttributes.Movement.WALK_SPEED, SPEED_SOURCE, speed, persistent: false);
                     }
 
                     if (retaliation > 0d && now >= effects.RetaliateUntil)
@@ -250,7 +257,7 @@ namespace CobbsClasses.Source.Patches
 
             private static void GrantAura(EntityPlayer healer, EntityPlayer target)
             {
-                float rate = Bonus(healer, TraitAttributes.Survival.TargetedRegenPerSecond);
+                float rate = Bonus(healer, TraitAttributes.Survival.TARGETED_REGEN_PER_SECOND);
                 double duration = SupportDurationSettings.Milliseconds(Settings(healer).TargetedRegenSeconds);
                 if (rate <= 0f || duration <= 0d)
                 {
@@ -262,7 +269,7 @@ namespace CobbsClasses.Source.Patches
                 {
                     if (Nearby(target, recipient, 4d))
                     {
-                        Effects effects = Active.GetOrCreateValue(recipient.Entity);
+                        Effects effects = _active.GetOrCreateValue(recipient.Entity);
                         if (now > effects.HealUntil || rate >= effects.HealPerSecond)
                         {
                             effects.HealPerSecond = rate;

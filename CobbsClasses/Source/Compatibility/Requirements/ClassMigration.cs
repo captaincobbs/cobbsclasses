@@ -7,6 +7,7 @@ using HarmonyLib;
 
 using Newtonsoft.Json.Linq;
 
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Server;
 using Vintagestory.GameContent;
@@ -15,7 +16,10 @@ namespace CobbsClasses.Source.Compatibility.Requirements
 {
     internal static class ClassMigration
     {
-        private static readonly ConditionalWeakTable<ICoreAPI, Dictionary<string, string>> Mappings = new();
+        private static readonly ConditionalWeakTable<ICoreAPI, Dictionary<string, string>> Mappings = [];
+        private static readonly System.Func<GuiDialogCreateCharacter, bool> _allowsClassSelection =
+            AccessTools.PropertyGetter(typeof(GuiDialogCreateCharacter), "AllowClassSelection")
+                .CreateDelegate<System.Func<GuiDialogCreateCharacter, bool>>();
 
         internal static void Load(ICoreAPI api)
         {
@@ -59,6 +63,26 @@ namespace CobbsClasses.Source.Compatibility.Requirements
             {
                 AccessTools.Method(typeof(CharacterSystem), "applyTraitAttributes")?.Invoke(__instance, [player]);
             }
+        }
+
+        internal static void BeforeClassSelectionPreview(GuiDialogCreateCharacter __instance, ICoreClientAPI ___capi, CharacterSystem ___modSys)
+        {
+            if (!_allowsClassSelection(__instance) || ___capi.World.Player?.Entity is not { } player || ___modSys.characterClasses.Count == 0)
+            {
+                return;
+            }
+
+            string? current = player.WatchedAttributes.GetString("characterClass");
+            if (current is null || ___modSys.characterClasses.Exists(characterClass => characterClass.Code == current))
+            {
+                return;
+            }
+
+            string target = ClassRosterPolicy.MigrationTarget(current,
+                ___modSys.characterClasses.Select(characterClass => characterClass.Code), Mappings.GetOrCreateValue(___capi))
+                ?? ___modSys.characterClasses[0].Code;
+            player.WatchedAttributes.SetString("characterClass", target);
+            ___capi.Logger.Notification($"CobbsClasses: previewing {target} because class {current} is unavailable.");
         }
 
         // USE THE ACTUAL LOADER, do not mess with class ids!

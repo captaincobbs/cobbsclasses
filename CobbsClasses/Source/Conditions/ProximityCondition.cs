@@ -6,6 +6,7 @@ namespace CobbsClasses.Source.Conditions
 {
     internal sealed class ProximityCondition(double radius) : IConditionalTrait
     {
+        private const string Malefactor = "cobbs-malefactor";
         private readonly double radiusSquared = radius * radius;
         private static readonly ConditionRules Alone = new(
             (TraitAttributes.Movement.MOVE_SPEED_ALONE, TraitAttributes.Movement.WALK_SPEED),
@@ -22,9 +23,16 @@ namespace CobbsClasses.Source.Conditions
             }
 
             bool hasNearbyPlayer = false;
+            string? characterClass = context.Entity.WatchedAttributes.GetString("characterClass");
             foreach (IPlayer onlinePlayer in context.OnlinePlayers)
             {
                 if (onlinePlayer is not IServerPlayer other || other.PlayerUID == context.Player.PlayerUID || !ConditionContext.IsActive(other) || !IsNearby(context.Entity.Pos, other.Entity.Pos))
+                {
+                    continue;
+                }
+
+                string? otherClass = other.Entity.WatchedAttributes.GetString("characterClass");
+                if (SharesMalefactorCompany(characterClass, otherClass))
                 {
                     continue;
                 }
@@ -47,6 +55,8 @@ namespace CobbsClasses.Source.Conditions
                 Alone.Apply(context.Stats, modifiers);
             }
         }
+
+        internal static bool SharesMalefactorCompany(string? characterClass, string? otherClass) => characterClass == Malefactor && otherClass == Malefactor;
 
         private bool IsNearby(EntityPos first, EntityPos second)
         {

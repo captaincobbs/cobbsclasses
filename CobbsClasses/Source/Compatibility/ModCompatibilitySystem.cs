@@ -25,6 +25,7 @@ namespace CobbsClasses.Source.Compatibility
 
         public override void AssetsFinalize(ICoreAPI api)
         {
+            ArgumentNullException.ThrowIfNull(api, nameof(api));
             if (api.Side == EnumAppSide.Server)
             {
                 RegisterIntegrations(api);

@@ -11,6 +11,7 @@ namespace CobbsClasses.Source.API
 
         public static double ReadTimestamp(IServerPlayer player, string key, double now)
         {
+            ArgumentNullException.ThrowIfNull(player, nameof(player));
             double value;
             try
             {
@@ -26,11 +27,15 @@ namespace CobbsClasses.Source.API
 
         public static void WriteVersionedFloat(ITreeAttribute tree, string key, float value, float fallback, float minimum, float maximum)
         {
+            ArgumentNullException.ThrowIfNull(tree, nameof(tree));
             tree.SetFloat(key, TraitMath.ClampFinite(value, minimum, maximum, fallback));
             tree.SetInt(key + ":version", 1);
         }
 
         public static float ReadVersionedFloat(ITreeAttribute tree, string key, float fallback, float minimum, float maximum)
-            => tree.GetInt(key + ":version", 0) is 0 or 1 ? ReadFloat(tree, key, fallback, minimum, maximum) : fallback;
+        {
+            ArgumentNullException.ThrowIfNull(tree, nameof(tree));
+            return tree.GetInt(key + ":version", 0) is 0 or 1 ? ReadFloat(tree, key, fallback, minimum, maximum) : fallback;
+        }
     }
 }

@@ -51,7 +51,7 @@ namespace CobbsClasses.Source.Compatibility.Requirements
 
         internal static string? MigrationTarget(string? current, IEnumerable<string> available, IReadOnlyDictionary<string, string> mappings)
         {
-            if (current is null || !current.StartsWith("cobbs-", StringComparison.Ordinal))
+            if (current is null || (!VanillaCodes.Contains(current) && !current.StartsWith("cobbs-", StringComparison.Ordinal)))
             {
                 return null;
             }
@@ -65,6 +65,11 @@ namespace CobbsClasses.Source.Compatibility.Requirements
             if (mappings.TryGetValue(current, out string? mapped) && codes.Contains(mapped))
             {
                 return mapped;
+            }
+
+            if (VanillaCodes.Contains(current) && codes.Contains("cobbs-" + current))
+            {
+                return "cobbs-" + current;
             }
 
             if (codes.Contains("cobbs-commoner"))
