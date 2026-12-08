@@ -31,10 +31,19 @@ public sealed class CompatibilitySafetyTests
     [TestCase("cobbs-commoner", null)]
     [TestCase("external", null)]
     [TestCase(null, null)]
-    public void MigrationOnlyReplacesUnavailableBundledClasses(string? current, string? expected)
+    public void MigrationReplacesUnavailableCobbsAndVanillaClasses(string? current, string? expected)
     {
         Dictionary<string, string> mappings = new() { ["cobbs-hunter"] = "hunter" };
         Assert.That(ClassRosterPolicy.MigrationTarget(current, ["cobbs-commoner", "hunter"], mappings), Is.EqualTo(expected));
+    }
+
+    [TestCase("hunter", "cobbs-hunter")]
+    [TestCase("clockmaker", "cobbs-commoner")]
+    [TestCase("tailor", null)]
+    public void MigrationUsesEnabledCounterpartForUnavailableVanillaClass(string current, string? expected)
+    {
+        Assert.That(ClassRosterPolicy.MigrationTarget(current, ["cobbs-commoner", "cobbs-hunter", "tailor"],
+            new Dictionary<string, string>()), Is.EqualTo(expected));
     }
 
     [Test]

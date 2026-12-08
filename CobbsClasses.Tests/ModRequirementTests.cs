@@ -29,7 +29,7 @@ public sealed class ModRequirementTests
     public void InvalidRequirementFailsClosed()
     {
         JArray traits = JArray.Parse("""[{"code":"a","requiresMods":{"typo":["mod"]},"attributes":{"walkspeed":1}}]""");
-        DefinitionValidation.Validate(traits, new JArray(), new ModRequirements(_ => false), new TraitRegistry(), _ => { });
+        DefinitionValidation.Validate(traits, [], new ModRequirements(_ => false), new TraitRegistry(), _ => { });
         HashSet<string> unavailable = TraitCompatibilityResolver.Resolve(traits, new ModRequirements(Enabled));
         Assert.That(unavailable, Does.Contain("a"));
     }

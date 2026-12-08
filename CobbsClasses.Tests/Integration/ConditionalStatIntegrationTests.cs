@@ -28,6 +28,35 @@ public sealed class ConditionalStatIntegrationTests
     private static void Apply(ConditionalTraitSystem system, EntityStats stats)
         => ApplyMethod.Invoke(system, [stats]);
 
+    [TestCase("cobbs-malefactor", "cobbs-malefactor", true)]
+    [TestCase("cobbs-malefactor", "cobbs-hunter", false)]
+    [TestCase("cobbs-hunter", "cobbs-malefactor", false)]
+    [TestCase("cobbs-hunter", "cobbs-hunter", false)]
+    public void OnlyMalefactorsIgnoreEachOtherForProximity(string currentClass, string nearbyClass, bool expected)
+    {
+        Assert.That(ProximityCondition.SharesMalefactorCompany(currentClass, nearbyClass), Is.EqualTo(expected));
+    }
+
+    [TestCase(5, 24, true)]
+    [TestCase(12, 24, false)]
+    [TestCase(19, 24, true)]
+    [TestCase(23, 24, false)]
+    [TestCase(9.5, 12, true)]
+    public void TwilightUsesTheWorldDayLength(double hour, double hoursPerDay, bool expected)
+    {
+        Assert.That(EnvironmentCondition.IsTwilight(hour, hoursPerDay), Is.EqualTo(expected));
+    }
+
+    [TestCase(0d, 24d, 0f)]
+    [TestCase(24d, 24d, -0.075f)]
+    [TestCase(48d, 24d, -0.15f)]
+    [TestCase(100d, 24d, -0.15f)]
+    [TestCase(12d, 12d, -0.075f)]
+    public void DebarkedBuildsOverTwoWorldDays(double dryHours, double hoursPerDay, float expected)
+    {
+        Assert.That(DebarkedCondition.ScalePenalty(-0.15f, dryHours, hoursPerDay), Is.EqualTo(expected).Within(0.0001f));
+    }
+
     [Test]
     public void ConditionalRefreshAddsUpdatesAndRemovesOnlyItsOwnBonus()
     {

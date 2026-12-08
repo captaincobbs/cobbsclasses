@@ -85,6 +85,9 @@ csharp_prefer_static_local_function = true:suggestion
 # Do not suggest primary constructors.
 dotnet_diagnostic.IDE0290.severity = none
 
+# Put binary operators at the beginning of wrapped lines
+dotnet_style_operator_placement_when_wrapping = beginning_of_line:suggestion
+
 ##############################
 # Naming Conventions
 ##############################
