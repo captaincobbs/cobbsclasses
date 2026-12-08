@@ -55,15 +55,14 @@
   {
     "code": "herbalist-natural-remedies",
     "type": "positive",
-    "attributes": {
-      "herbBonusRate": 1
-    }
+    "attributes": {}
   },
   {
     "code": "homesteader-recipes",
     "type": "positive",
     "attributes": {
-      "fertilizerEfficiency": 0.2
+      "fertilizerEfficiency": 0.2,
+      "canTreatSoil": 1
     }
   },
   {
@@ -173,6 +172,9 @@
     "code": "lumberjack-outdoorsman",
     "type": "positive",
     "attributes": {
+      "hungerrateLowNaturalLight": 0.15,
+      "stabilityResistanceChopping": 0.25,
+      "globalDamageDuringStorm": 0.15,
       "maxhealthExtraPoints": 5,
       "coldTemperatureRange": 3.5,
       "hotTemperatureRange": 3.5
@@ -199,7 +201,7 @@
       "sneakSpeed": -1,
       "moveSpeedAlone": 0.2,
       "jumpHeightMulAlone": 0.6,
-      "darkvisionStrength": 0.32
+      "darkvisionStrengthTwilight": 0.5
     }
   },
   {
@@ -214,6 +216,7 @@
     "code": "malefactor-scavenging",
     "type": "positive",
     "attributes": {
+      "wholeVesselLootChance": 0.12,
       "vesselContentsDropRate": 0.4,
       "rustyGearDropRate": 1.0
     }
@@ -343,6 +346,13 @@
     ]
   },
   {
+    "code": "sailor-debarked",
+    "type": "negative",
+    "attributes": {
+      "debarkedSpeedPenalty": -0.15
+    }
+  },
+  {
     "code": "sailor-dryoff",
     "type": "positive",
     "attributes": {
@@ -417,6 +427,7 @@
     "code": "butcher-steady",
     "type": "positive",
     "attributes": {
+      "canTendLivestock": 1,
       "heavyCarryMovespeedAffectedness": -1,
       "carcassDrainRate": 0.4,
       "skinningBonus": 0.5,
@@ -630,6 +641,7 @@
     "code": "workman-smelter",
     "type": "positive",
     "attributes": {
+      "workmanNailRecipes": 1,
       "bloomeryAmountMul": 1,
       "bloomerySpeedMul": 0.25,
       "bloomeryRecoveryAmount": 1.0,

@@ -156,7 +156,8 @@
       "sailor-recipes",
       "sailor-sealegs",
       "sailor-fisherman",
-      "sailor-dryoff"
+      "sailor-dryoff",
+      "sailor-debarked"
     ],
     "gear": [
       { "type": "item", "code": "game:clothes-head-thrumcap" },
@@ -335,7 +336,7 @@
     "requiresMods": {
       "allOf": [
         "alchemy"
-    ]
+      ]
     }
   },
   {

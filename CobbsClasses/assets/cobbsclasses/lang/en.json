@@ -65,6 +65,7 @@
   "game:trait-sailor-sealegs": "+ Sea Legs",
   "game:trait-sailor-fisherman": "+ Fisherman",
   "game:trait-sailor-dryoff": "+ Dry Off",
+  "game:trait-sailor-debarked": "- Debarked",
 
   "game:characterclass-cobbs-alchemist": "Alchemist",
   "game:characterdesc-cobbs-alchemist": "“You were royalty, ordained by the god who lived in the mortar, under the pestle; your scepter, the Rod of Asclepius; your globus cruciger, a bottle and its mysteries. How else could it be when you could kill armies with mere droplets?”<br><br>Alchemists turn all sorts of ingredients into a variety of useful potions and poisons, and are uniquely able to partake of their own work.",
@@ -161,6 +162,7 @@
   "game:trait-knight-bulwark": "+ Bulwark",
   "game:trait-knight-protector": "+ Protector",
   "game:trait-knight-repulse-the-rust": "+ Repulse the Rust",
+  "game:trait-knight-heavy-handed": "- Heavy-handed",
 
   "game:characterclass-cobbs-ranger": "Ranger",
   "game:characterdesc-cobbs-ranger": "A quick-footed bow user who makes arrows and knows which mushrooms to pick.",
@@ -443,6 +445,7 @@
   "game:charattribute-walkspeed-0.2": "+20% Move speed",
 
   "game:charattribute-bloomeryAmountMul-1": "+100% Bloomery capacity",
+  "game:charattribute-workmanNailRecipes-1": "Anvil recipes for 6 sets of nails and strips from an ingot or 8 from a metal plate",
   "game:charattribute-bloomeryFuelEfficiency-0.25": "+25% bonus Bloomery fuel",
   "game:charattribute-bloomeryRecoveryAmount-1": "+100% Bloomery material recovered",
   "game:charattribute-clayformingPoints-5": "+5 Voxels per piece of Clay",
