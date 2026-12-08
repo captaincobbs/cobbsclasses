@@ -1,0 +1,6 @@
+{
+  "code": "plant-cutting",
+  "class": "CobbsPlantCutting",
+  "variantgroups": [{ "code": "type", "states": ["herb", "mushroom"] }],
+  "shape": { "base": "game:item/resource/haybundle" }
+}

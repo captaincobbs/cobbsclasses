@@ -1,0 +1,26 @@
+[
+  {
+    "ingredientPattern": "HG",
+    "ingredients": {
+      "H": { "type": "block", "code": "game:flower-horsetail-free", "quantity": 2 },
+      "G": { "type": "item", "code": "game:drygrass" }
+    },
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "output": { "type": "item", "code": "cobbsclasses:horsetail-bundle-fresh" }
+  },
+  {
+    "ingredientPattern": "HL",
+    "ingredients": {
+      "H": { "type": "item", "code": "cobbsclasses:horsetail-bundle-dried" },
+      "L": { "type": "block", "code": "game:linen-*" }
+    },
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "requiresTrait": "herbalist-natural-remedies",
+    "recipeGroup": 11208,
+    "output": { "type": "item", "code": "game:poultice-linen-horsetail", "quantity": 6 }
+  }
+]

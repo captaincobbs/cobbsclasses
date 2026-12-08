@@ -1,0 +1,8 @@
+{
+  "code": "soil-treatment",
+  "class": "CobbsSoilTreatment",
+  "variantgroups": [{ "code": "type", "states": ["mulch", "insulation"] }],
+  "shape": { "base": "game:block/plant/dirtmound" },
+  "texture": { "base": "game:block/soil/fertcompost" },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

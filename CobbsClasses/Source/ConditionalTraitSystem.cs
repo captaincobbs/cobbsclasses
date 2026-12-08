@@ -33,6 +33,8 @@ namespace CobbsClasses.Source
 
         public override void StartServerSide(ICoreServerAPI api)
         {
+            ArgumentNullException.ThrowIfNull(api, nameof(api));
+
             // Read settings AFTER they've been patched
             api.Event.ServerRunPhase(EnumServerRunPhase.GameReady, () => Initialize(api));
         }
@@ -59,11 +61,13 @@ namespace CobbsClasses.Source
             conditions =
             [
                 new ProximityCondition(aloneRadius),
+                new CommanderCondition(),
                 new ArmorCondition(),
                 new SatietyCondition(satedThreshold, fullThreshold),
                 new EnvironmentCondition(),
                 new TemporalStabilityCondition(api.ModLoader.GetModSystem<SystemTemporalStability>(), api.World.Config.GetBool("temporalStability", true)),
                 new MovementCondition(),
+                new DebarkedCondition(),
                 new HealthCondition(),
                 restCondition
             ];

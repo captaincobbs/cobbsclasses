@@ -1,0 +1,27 @@
+{
+  "name": "cobbsclasses:workman-nails",
+  "code": "workman-nails-{metal}",
+  "requiresTrait": "workman-smelter",
+  "ingredient": {
+    "type": "item",
+    "code": "game:ingot-*",
+    "name": "metal",
+    "allowedVariants": [
+      "copper", "tinbronze", "bismuth", "bismuthbronze", "blackbronze", "brass",
+      "silver", "gold", "iron", "meteoriciron", "steel", "molybdochalkos", "electrum"
+    ]
+  },
+  "pattern": [
+    [
+      "###_###_",
+      "###_###_",
+      "###_###_"
+    ],
+    [
+      "###_###_",
+      "###_###_",
+      "###_###_"
+    ]
+  ],
+  "output": { "type": "item", "code": "game:metalnailsandstrips-{metal}", "stacksize": 6 }
+}

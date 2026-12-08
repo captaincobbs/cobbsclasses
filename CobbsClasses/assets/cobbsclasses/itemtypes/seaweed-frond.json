@@ -1,0 +1,36 @@
+{
+  "code": "seaweed-frond",
+  "variantgroups": [{ "code": "state", "states": ["raw", "toasted"] }],
+  "shape": { "base": "game:block/aquatic/plant/seaweed" },
+  "textures":{ "weed": { "base": "game:block/plant/aquatic/seaweed/top1" } },
+  "combustiblePropsByType": {
+    "*-raw": {
+      "meltingPoint": 150,
+      "meltingDuration": 10,
+      "smeltedRatio": 1,
+      "smeltingType": "cook",
+      "requiresContainer": false,
+      "smeltedStack": { "type": "item", "code": "seaweed-frond-toasted" }
+    }
+  },
+  "nutritionPropsByType": {
+    "*-toasted": { "satiety": 60, "foodcategory": "Vegetable" }
+  },
+  "transitionablePropsByType": {
+    "*-raw": [{
+      "type": "Perish",
+      "freshHours": { "avg": 36 },
+      "transitionHours": { "avg": 12 },
+      "transitionedStack": { "type": "item", "code": "game:rot" },
+      "transitionRatio": 0.5
+    }],
+    "*-toasted": [{
+      "type": "Perish",
+      "freshHours": { "avg": 72 },
+      "transitionHours": { "avg": 24 },
+      "transitionedStack": { "type": "item", "code": "game:rot" },
+      "transitionRatio": 0.5
+    }]
+  },
+  "creativeinventory": { "general": ["*"], "items": ["*"] }
+}

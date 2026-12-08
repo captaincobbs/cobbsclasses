@@ -1,0 +1,16 @@
+{
+  "ingredientPattern": "TW",
+  "width": 2,
+  "height": 1,
+  "shapeless": true,
+  "recipeGroup": 11207,
+  "ingredients": {
+    "T": { "type": "block", "code": "game:torch-basic-lit-up" },
+    "W": { "type": "item", "code": "game:beeswax" }
+  },
+  "output": {
+    "type": "block",
+    "code": "game:torch-basic-lit-up",
+    "attributes": { "cobbsclasses:waterproofTorch": true }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "code": "resin-firestarter",
+  "class": "CobbsResinFirestarter",
+  "maxstacksize": 1,
+  "durability": 20,
+  "attributes": {
+    "igniteAnimation": "startfire"
+  },
+  "shape": { "base": "game:item/tool/firestarter" },
+  "heldTpHitAnimation": "breaktool",
+  "creativeinventory": { "general": ["*"], "items": ["*"], "tools": ["*"] }
+}

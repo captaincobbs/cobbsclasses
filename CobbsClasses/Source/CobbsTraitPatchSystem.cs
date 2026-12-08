@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 
 using CobbsClasses.Source.Patches;
+using CobbsClasses.Source.Items;
 
 using HarmonyLib;
 
@@ -20,13 +21,36 @@ namespace CobbsClasses.Source
         [
             new RegisteredPatch(nameof(MerchantSpecialStockPatch), MerchantSpecialStockPatch.Register),
             new RegisteredPatch(nameof(SupportTraitSystem), SupportTraitSystem.Register),
+            new AttributedPatch(typeof(NobleTraits.HeldLight)),
+            new AttributedPatch(typeof(NobleTraits.ClothingWarmth)),
+            new AttributedPatch(typeof(SoilTreatment.LoadPatch)),
+            new AttributedPatch(typeof(SoilTreatment.SavePatch)),
+            new AttributedPatch(typeof(SoilTreatment.MoisturePatch)),
+            new AttributedPatch(typeof(SoilTreatment.TemperaturePatch)),
+            new AttributedPatch(typeof(SoilTreatment.InfoPatch)),
+            new AttributedPatch(typeof(PlantCutting.HarvestPatch)),
             new AttributedPatch(typeof(PotterBrickRecipes.MenuPatch)),
             new AttributedPatch(typeof(PotterBrickRecipes.SelectionPatch)),
+            new AttributedPatch(typeof(PotterBrickRecipes.WorkPatch)),
+            new AttributedPatch(typeof(RecipeWorkAccess.KnappingWorkPatch)),
+            new AttributedPatch(typeof(WaterproofTorch.HeldPatch)),
+            new AttributedPatch(typeof(WaterproofTorch.TooltipPatch)),
+            new AttributedPatch(typeof(SailorSeaweedHarvest)),
+            new AttributedPatch(typeof(ButcherAnimalTending)),
+            new AttributedPatch(typeof(WorkmanSmithingRecipes.MenuPatch)),
+            new AttributedPatch(typeof(WorkmanSmithingRecipes.PlateMatchingPatch)),
+            new AttributedPatch(typeof(WorkmanSmithingRecipes.PlatePlacementPatch)),
+            new AttributedPatch(typeof(WorkmanSmithingRecipes.WorkItemMatchingPatch)),
+            new AttributedPatch(typeof(WorkmanSmithingRecipes.WorkPatch)),
+            new AttributedPatch(typeof(WorkmanSmithingRecipes.AddMaterialPatch)),
+            new AttributedPatch(typeof(WorkmanSmithingRecipes.HelvePatch)),
         ];
 
 
         public override void Start(ICoreAPI api)
         {
+            ArgumentNullException.ThrowIfNull(api, nameof(api));
+
             lock (PatchLock)
             {
                 if (registered)

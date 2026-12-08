@@ -1,0 +1,240 @@
+[
+  {
+    "ingredientPattern": "GSR",
+    "ingredients": {
+      "G": {
+        "type": "item",
+        "code": "game:drygrass"
+      },
+      "S": {
+        "type": "item",
+        "code": "game:stick"
+      },
+      "R": {
+        "type": "item",
+        "code": "game:resin"
+      }
+    },
+    "width": 3,
+    "height": 1,
+    "shapeless": true,
+    "requiresTrait": "lumberjack-recipes",
+    "output": {
+      "type": "item",
+      "code": "cobbsclasses:resin-firestarter"
+    },
+    "recipeGroup": 11201
+  },
+  {
+    "ingredientPattern": "F",
+    "ingredients": {
+      "F": {
+        "type": "item",
+        "code": "game:firewood"
+      }
+    },
+    "width": 1,
+    "height": 1,
+    "requiresTrait": "lumberjack-recipes",
+    "requiresMods": {
+      "noneOf": [
+        "immersivewoodworking"
+      ]
+    },
+    "output": {
+      "type": "item",
+      "quantity": 2,
+      "code": "game:stick"
+    },
+    "recipeGroup": 11201
+  },
+  {
+    "ingredientPattern": "HL",
+    "ingredients": {
+      "L": {
+        "type": "block",
+        "code": "game:debarkedlog-{wood}-ud"
+      },
+      "H": {
+        "type": "item",
+        "isTool": true,
+        "tags": [
+          "tool-saw"
+        ]
+      }
+    },
+    "skipVariants": {
+      "wood": [
+        "veryaged",
+        "rotten",
+        "veryrotten"
+      ]
+    },
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "requiresTrait": "miner-recipes",
+    "output": {
+      "type": "block",
+      "quantity": 6,
+      "code": "game:supportbeam-{wood}"
+    },
+    "recipeGroup": 11203
+  },
+  {
+    "ingredientPattern": "HL",
+    "ingredients": {
+      "L": {
+        "type": "block",
+        "code": "game:linen-*"
+      },
+      "H": {
+        "type": "block",
+        "quantity": 2,
+        "code": "game:flower-horsetail-free"
+      }
+    },
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "requiresTrait": "herbalist-natural-remedies",
+    "output": {
+      "type": "item",
+      "quantity": 4,
+      "code": "game:poultice-linen-horsetail"
+    },
+    "recipeGroup": 11204
+  },
+  {
+    "ingredientPattern": "BL,MH",
+    "ingredients": {
+      "H": {
+        "type": "item",
+        "isTool": true,
+        "tags": [
+          "tool-hammer"
+        ]
+      },
+      "B": {
+        "type": "item",
+        "name": "clay",
+        "quantity": 6,
+        "code": "game:burnedbrick-*",
+        "skipVariants": [
+          "fire",
+          "blue",
+          "clinker"
+        ]
+      },
+      "L": {
+        "type": "item",
+        "code": "game:lime"
+      },
+      "M": {
+        "type": "item",
+        "code": "game:mortar"
+      }
+    },
+    "width": 2,
+    "height": 2,
+    "shapeless": true,
+    "requiresTrait": "mason-bricklayer",
+    "output": {
+      "type": "block",
+      "quantity": 5,
+      "code": "game:brickcourse-four-running-{clay}"
+    },
+    "recipeGroup": 11205
+  },
+  {
+    "ingredientPattern": "R_,LT,LL",
+    "ingredients": {
+      "R": {
+        "type": "item",
+        "code": "game:rope"
+      },
+      "T": {
+        "type": "item",
+        "code": "game:flaxtwine"
+      },
+      "L": {
+        "type": "item",
+        "code": "game:leather-*"
+      }
+    },
+    "width": 2,
+    "height": 3,
+    "output": {
+      "type": "item",
+      "code": "game:quiver"
+    }
+  },
+  {
+    "ingredientPattern": "SF,LM",
+    "width": 2,
+    "height": 2,
+    "shapeless": true,
+    "requiresTrait": "mason-bricklayer",
+    "ingredients": {
+      "S": {
+        "code": "game:sand-*",
+        "type": "block"
+      },
+      "F": {
+        "code": "game:cattailtops",
+        "type": "item"
+      },
+      "L": {
+        "code": "game:lime",
+        "type": "item",
+        "quantity": 2
+      },
+      "M": {
+        "code": "game:mortar",
+        "type": "item"
+      }
+    },
+    "output": {
+      "code": "game:plaster-plain",
+      "type": "block",
+      "quantity": 6
+    },
+    "recipeGroup": 11205
+  },
+  {
+    "ingredientPattern": "BL,MH",
+    "width": 2,
+    "height": 2,
+    "shapeless": true,
+    "requiresTrait": "mason-bricklayer",
+    "ingredients": {
+      "B": {
+        "code": "game:refractorybrick-fired-*",
+        "type": "item",
+        "quantity": 6,
+        "name": "grade"
+      },
+      "L": {
+        "code": "game:clay-fire",
+        "type": "item"
+      },
+      "M": {
+        "code": "game:mortar",
+        "type": "item"
+      },
+      "H": {
+        "tags": [
+          "tool-hammer"
+        ],
+        "type": "item",
+        "isTool": true
+      }
+    },
+    "output": {
+      "code": "game:refractorybricks-good-{grade}",
+      "type": "block",
+      "quantity": 4
+    },
+    "recipeGroup": 11205
+  }
+]

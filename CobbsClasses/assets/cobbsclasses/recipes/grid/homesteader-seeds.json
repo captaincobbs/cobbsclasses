@@ -1,0 +1,183 @@
+[
+  {
+    "ingredientPattern": "VK",
+    "ingredients": {
+      "K": {
+        "type": "item",
+        "isTool": true,
+        "tags": [
+          "tool-knife"
+        ]
+      },
+      "V": {
+        "type": "item",
+        "name": "crop",
+        "allowedVariants": [
+          "carrot",
+          "turnip",
+          "onion",
+          "parsnip",
+          "cabbage",
+          "pumpkin",
+          "bellpepper",
+          "fennel"
+        ],
+        "code": "game:vegetable-*",
+        "quantity": 2
+      }
+    },
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "requiresTrait": "homesteader-greenthumb",
+    "output": {
+      "type": "item",
+      "code": "game:seeds-{crop}"
+    },
+    "recipeGroup": 11202
+  },
+  {
+    "ingredientPattern": "VK",
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "requiresTrait": "homesteader-greenthumb",
+    "recipeGroup": 11202,
+    "ingredients": {
+      "V": {
+        "type": "item",
+        "code": "game:grain-*",
+        "quantity": 2,
+        "name": "crop",
+        "allowedVariants": [
+          "spelt",
+          "rice",
+          "flax",
+          "rye",
+          "amaranth",
+          "sunflower"
+        ]
+      },
+      "K": {
+        "type": "item",
+        "isTool": true,
+        "tags": [
+          "tool-knife"
+        ]
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "game:seeds-{crop}"
+    }
+  },
+  {
+    "ingredientPattern": "VK",
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "requiresTrait": "homesteader-greenthumb",
+    "recipeGroup": 11202,
+    "ingredients": {
+      "V": {
+        "type": "item",
+        "code": "game:legume-*",
+        "quantity": 2,
+        "name": "crop",
+        "allowedVariants": [
+          "soybean",
+          "peanut"
+        ]
+      },
+      "K": {
+        "type": "item",
+        "isTool": true,
+        "tags": [
+          "tool-knife"
+        ]
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "game:seeds-{crop}"
+    }
+  },
+  {
+    "ingredientPattern": "VK",
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "requiresTrait": "homesteader-greenthumb",
+    "recipeGroup": 11202,
+    "ingredients": {
+      "V": {
+        "type": "block",
+        "code": "game:pineapple",
+        "quantity": 2
+      },
+      "K": {
+        "type": "item",
+        "isTool": true,
+        "tags": [
+          "tool-knife"
+        ]
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "game:seeds-pineapple"
+    }
+  },
+  {
+    "ingredientPattern": "VK",
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "requiresTrait": "homesteader-greenthumb",
+    "recipeGroup": 11202,
+    "ingredients": {
+      "V": {
+        "type": "item",
+        "code": "game:rawcassava-raw",
+        "quantity": 2
+      },
+      "K": {
+        "type": "item",
+        "isTool": true,
+        "tags": [
+          "tool-knife"
+        ]
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "game:seeds-cassava"
+    }
+  },
+  {
+    "ingredientPattern": "VK",
+    "width": 2,
+    "height": 1,
+    "shapeless": true,
+    "requiresTrait": "homesteader-greenthumb",
+    "recipeGroup": 11202,
+    "ingredients": {
+      "V": {
+        "type": "item",
+        "code": "game:spice-licorice-raw",
+        "quantity": 2
+      },
+      "K": {
+        "type": "item",
+        "isTool": true,
+        "tags": [
+          "tool-knife"
+        ]
+      }
+    },
+    "output": {
+      "type": "item",
+      "code": "game:seeds-licorice"
+    }
+  }
+]

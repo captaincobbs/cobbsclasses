@@ -1,0 +1,16 @@
+{
+  "code": "horsetail-bundle",
+  "variantgroups": [{ "code": "state", "states": ["fresh", "dried"] }],
+  "shape": { "base": "game:item/resource/haybundle" },
+  "transitionablePropsByType": {
+    "*-fresh": [
+      {
+        "type": "Dry",
+        "freshHours": { "avg": 0 },
+        "transitionHours": { "avg": 36 },
+        "transitionedStack": { "type": "item", "code": "cobbsclasses:horsetail-bundle-dried" },
+        "transitionRatio": 1
+      }
+    ]
+  }
+}
