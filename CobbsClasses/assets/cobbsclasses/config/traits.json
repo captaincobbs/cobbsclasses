@@ -733,8 +733,9 @@
     "type": "positive",
     "attributes": {
       "clothingDurabilityLoss": 0.25,
-      "nobleClothingWarmth": 0.25,
-      "jewelryEffectBonus": 0
+      "jewelryDurabilityLoss": 0.25,
+      "clothingEffectBonus": 0.25,
+      "jewelryEffectBonus": 0.25
     }
   },
   {
@@ -816,7 +817,10 @@
   {
     "code": "caravaneer-many-faces",
     "type": "positive",
-    "attributes": {}
+    "attributes": {},
+    "attributeDescriptions": {
+      "unrestedSpeedPenalty": "cobbsclasses:trait-many-faces"
+    }
   },
   {
     "code": "clockmaker-mechanic",
