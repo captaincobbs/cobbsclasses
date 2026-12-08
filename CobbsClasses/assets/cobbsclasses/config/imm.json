@@ -452,7 +452,7 @@
         },
         {
           "Type": "Boolean",
-          "Label": "game:characterclass-cobbs-architect",
+          "Label": "game:characterclass-cobbs-noble",
           "Code": "cobbs-architect-disable-class",
           "Default": false,
           "Targets": [
@@ -821,7 +821,7 @@
         },
         {
           "Type": "Boolean",
-          "Label": "game:characterclass-cobbs-architect",
+          "Label": "game:characterclass-cobbs-noble",
           "Description": "cobbsclasses:setting-cobbs-architect-disable-recipe-variants-description",
           "Code": "cobbs-architect-disable-recipe-variants",
           "Default": false,
@@ -1420,7 +1420,7 @@
         },
         {
           "Type": "Dropdown",
-          "Label": "game:characterclass-cobbs-architect",
+          "Label": "game:characterclass-cobbs-noble",
           "Description": "cobbsclasses:setting-cobbs-architect-unique-recipe-access-description",
           "Code": "cobbs-architect-unique-recipe-access",
           "Default": 1,

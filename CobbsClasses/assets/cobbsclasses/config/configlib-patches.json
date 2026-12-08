@@ -281,7 +281,7 @@
       },
       "COBBS_ARCHITECT_DISABLE_CLASS": {
         "name": "cobbs-architect-disable-class",
-        "ingui": "game:characterclass-cobbs-architect",
+        "ingui": "game:characterclass-cobbs-noble",
         "weight": 19,
         "default": false
       },
@@ -442,7 +442,7 @@
       },
       "COBBS_ARCHITECT_DISABLE_RECIPE_VARIANTS": {
         "name": "cobbs-architect-disable-recipe-variants",
-        "ingui": "game:characterclass-cobbs-architect",
+        "ingui": "game:characterclass-cobbs-noble",
         "weight": 45,
         "comment": "cobbsclasses:setting-cobbs-architect-disable-recipe-variants-description",
         "default": false
@@ -729,7 +729,7 @@
       },
       "COBBS_ARCHITECT_UNIQUE_RECIPE_ACCESS": {
         "name": "cobbs-architect-unique-recipe-access",
-        "ingui": "game:characterclass-cobbs-architect",
+        "ingui": "game:characterclass-cobbs-noble",
         "weight": 71,
         "comment": "cobbsclasses:setting-cobbs-architect-unique-recipe-access-description",
         "default": "cobbsclasses:unique-recipe-access-class-only",

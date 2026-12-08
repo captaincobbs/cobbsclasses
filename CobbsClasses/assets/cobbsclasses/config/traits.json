@@ -698,28 +698,39 @@
     ]
   },
   {
-    "code": "architect-painter",
+    "code": "noble-domain",
     "type": "positive",
     "attributes": {
-      "pigmentCostReduction": -1
+      "roadSpeedBonus": 0.5,
+      "stabilityLossResistance": 0.3,
+      "heldLightStrength": 0.5,
+      "monsterWardRadius": 16
     }
   },
   {
-    "code": "architect-adornment",
+    "code": "noble-command",
     "type": "positive",
     "attributes": {
-      "roadSpeedBonus": 0.5
+      "allyHungerReduction": 0.1,
+      "allyMoveSpeed": 0.05,
+      "allyCreatureProtection": 0.1
     }
   },
   {
-    "code": "architect-decorator",
-    "type": "positive",
-    "attributes": {}
-  },
-  {
-    "code": "architect-sculptor",
+    "code": "noble-tribute",
     "type": "positive",
     "attributes": {
+      "clothingDurabilityLoss": 0.25,
+      "nobleClothingWarmth": 0.25,
+      "jewelryEffectBonus": 0
+    }
+  },
+  {
+    "code": "noble-sculptor",
+    "type": "positive",
+    "attributes": {
+      "pigmentCostReduction": -1,
+      "chiselExtraVoxels": 4096,
       "chiselDurabilityLoss": -0.5,
       "chiselReach": 4
     }

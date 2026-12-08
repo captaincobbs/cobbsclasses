@@ -168,30 +168,6 @@
   },
   {
     "enabled": true,
-    "code": "cobbs-alchemist",
-    "traits": [
-      "wip",
-      "alchemist-transmutation",
-      "alchemist-bulk-brewer",
-      "alchemist-potioncraft",
-      "alchemist-built-immunity"
-    ],
-    "gear": [
-      { "type": "Item", "code": "game:clothes-waist-alchemist" },
-      { "type": "Item", "code": "game:clothes-upperbody-alchemist" },
-      { "type": "Item", "code": "game:clothes-shoulder-alchemist" },
-      { "type": "Item", "code": "game:clothes-lowerbody-alchemist" },
-      { "type": "Item", "code": "game:clothes-head-alchemist" },
-      { "type": "Item", "code": "game:clothes-foot-alchemist" }
-    ],
-    "requiresMods": {
-      "allOf": [
-        "alchemy"
-      ]
-    }
-  },
-  {
-    "enabled": true,
     "code": "cobbs-butcher",
     "traits": [
       "wip",
@@ -340,20 +316,27 @@
   },
   {
     "enabled": true,
-    "code": "cobbs-architect",
+    "code": "cobbs-alchemist",
     "traits": [
       "wip",
-      "architect-painter",
-      "architect-adornment",
-      "architect-decorator",
-      "architect-sculptor"
+      "alchemist-transmutation",
+      "alchemist-bulk-brewer",
+      "alchemist-potioncraft",
+      "alchemist-built-immunity"
     ],
     "gear": [
-      { "type": "item", "code": "game:clothes-upperbodyover-nomad-mantle" },
-      { "type": "item", "code": "game:clothes-lowerbody-nomad-trousers" },
-      { "type": "item", "code": "game:clothes-foot-nomad-boots" },
-      { "type": "item", "code": "game:clothes-waist-noble-sash" }
+      { "type": "Item", "code": "game:clothes-waist-alchemist" },
+      { "type": "Item", "code": "game:clothes-upperbody-alchemist" },
+      { "type": "Item", "code": "game:clothes-shoulder-alchemist" },
+      { "type": "Item", "code": "game:clothes-lowerbody-alchemist" },
+      { "type": "Item", "code": "game:clothes-head-alchemist" },
+      { "type": "Item", "code": "game:clothes-foot-alchemist" }
+    ],
+    "requiresMods": {
+      "allOf": [
+        "alchemy"
     ]
+    }
   },
   {
     "enabled": true,
@@ -431,6 +414,23 @@
       { "type": "Item", "code": "game:clothes-emblem-squire-emblem" },
       { "type": "Item", "code": "game:clothes-arm-squire-bracers" },
       { "type": "Item", "code": "game:clothes-waist-squire-belt" }
+    ]
+  },
+  {
+    "enabled": true,
+    "code": "cobbs-noble",
+    "traits": [
+      "wip",
+      "noble-domain",
+      "noble-command",
+      "noble-tribute",
+      "noble-sculptor"
+    ],
+    "gear": [
+      { "type": "item", "code": "game:clothes-upperbodyover-nomad-mantle" },
+      { "type": "item", "code": "game:clothes-lowerbody-nomad-trousers" },
+      { "type": "item", "code": "game:clothes-foot-nomad-boots" },
+      { "type": "item", "code": "game:clothes-waist-noble-sash" }
     ]
   },
   {
